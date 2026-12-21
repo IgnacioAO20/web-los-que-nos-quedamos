@@ -117,7 +117,7 @@ function boton(texto, enlace) {
 function correoCompra(d) {
   const n = esc(primerNombre(d.nombre));
   return marco(
-    '<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 12px">Hola' + (n ? ', ' + n : '') + ' 💛</h1>' +
+    '<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 12px">Hola' + (n ? ', ' + n : '') + '</h1>' +
     '<p>Gracias por tu compra. Aquí está tu libro <b>"Los que nos quedamos"</b>.</p>' +
     '<p><b>1. Tu libro:</b> va <b>adjunto en este correo</b> (es el archivo PDF que aparece abajo). Tócalo para abrirlo. En el celular se abre solo; si te pregunta con qué abrirlo, elige "Drive" o "Lector de PDF".</p>' +
     '<p><b>2. Tus 5 regalos:</b> toca el botón para verlos. Puedes guardar cada imagen en tu celular.</p>' +
@@ -136,7 +136,7 @@ function textoPlanoCompra(d) {
 function correoGuia(d) {
   const n = esc(primerNombre(d.nombre));
   return marco(
-    '<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 12px">Hola' + (n ? ', ' + n : '') + ' 💛</h1>' +
+    '<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 12px">Hola' + (n ? ', ' + n : '') + '</h1>' +
     '<p>Aquí está tu guía gratis <b>"7 señales de que estás agotada de cuidar"</b>. Va <b>adjunta en este correo</b> (el archivo PDF de abajo). Se lee en 10 minutos.</p>' +
     '<p>Léela con calma, cuando tengas un momento para ti.</p>' +
     '<p>Si te sirvió y quieres ir más allá, nuestro libro "Los que nos quedamos" te acompaña paso a paso con tus hermanos, la culpa y el cansancio.</p>' +
