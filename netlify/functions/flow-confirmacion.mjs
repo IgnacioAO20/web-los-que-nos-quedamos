@@ -1,0 +1,54 @@
+// Flow llama aquí (de servidor a servidor) cuando un pago cambia de estado.
+// Solo se entrega el libro si Flow confirma que está PAGADO y que el monto es el correcto.
+import { PRODUCTO, urlSitio } from './lib/config.mjs';
+import { estadoPago, leerToken, leerOpcional, ESTADO } from './lib/flow.mjs';
+import { avisarGoogle } from './lib/entrega.mjs';
+import { enviarEventoMeta } from './lib/meta.mjs';
+
+const texto = (t, status = 200) => new Response(t, { status, headers: { 'content-type': 'text/plain' } });
+
+export default async (req) => {
+  const token = await leerToken(req);
+  if (!token) return texto('falta token', 400);
+
+  let estado;
+  try { estado = await estadoPago(token); } catch (e) {
+    console.error('No se pudo consultar Flow:', e.message);
+    return texto('error consultando estado', 500); // Flow volverá a intentar
+  }
+
+  if (Number(estado.status) !== ESTADO.PAGADO) return texto('ok'); // pendiente, rechazado o anulado
+
+  if (Number(estado.amount) !== PRODUCTO.precio || (estado.currency && estado.currency !== PRODUCTO.moneda)) {
+    console.error('Monto inesperado', estado.commerceOrder, estado.amount, estado.currency);
+    await avisarGoogle('alerta', { orden: estado.commerceOrder, mensaje: `Pago con monto distinto: ${estado.amount} ${estado.currency}` }).catch(() => {});
+    return texto('ok');
+  }
+
+  const extra = leerOpcional(estado);
+  const email = String(estado.payer || '').toLowerCase();
+  let r;
+  try {
+    r = await avisarGoogle('compra', {
+      orden: estado.commerceOrder,
+      flowOrder: estado.flowOrder,
+      nombre: extra.n || '',
+      email,
+      monto: Number(estado.amount),
+      medio: estado.paymentData?.media || '',
+    });
+  } catch (e) {
+    console.error('No se pudo entregar el libro:', e.message);
+    return texto('error entregando', 500); // Flow volverá a intentar; Google evita correos repetidos
+  }
+
+  if (r.nueva) {
+    await enviarEventoMeta({
+      nombre: 'Purchase', id: estado.commerceOrder, email, nombrePersona: extra.n,
+      valor: Number(estado.amount), moneda: PRODUCTO.moneda,
+      ip: extra.ip, ua: extra.ua, fbp: extra.fbp, fbc: extra.fbc,
+      url: `${urlSitio(req)}/`,
+    });
+  }
+  return texto('ok');
+};

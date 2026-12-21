@@ -1,0 +1,46 @@
+// La compradora tocó "Ir a pagar": se crea la orden en Flow y se le manda la
+// dirección de la página de pago. También se anota el intento en la planilla
+// (sirve para escribirle después a quien no terminó de pagar).
+import { PRODUCTO, json, urlSitio, limpiarEmail, limpiarNombre, nuevaOrden, ipDe } from './lib/config.mjs';
+import { crearPago } from './lib/flow.mjs';
+import { avisarGoogle } from './lib/entrega.mjs';
+
+const conLimite = (promesa, ms) => Promise.race([promesa, new Promise((_, no) => setTimeout(() => no(new Error('tiempo')), ms))]);
+
+export default async (req, context) => {
+  if (req.method !== 'POST') return json({ ok: false, error: 'Método no permitido' }, 405);
+  let datos;
+  try { datos = await req.json(); } catch { return json({ ok: false, error: 'Datos inválidos' }, 400); }
+
+  const email = limpiarEmail(datos.email);
+  const nombre = limpiarNombre(datos.nombre);
+  if (!nombre) return json({ ok: false, error: 'Escribe tu nombre' }, 400);
+  if (!email) return json({ ok: false, error: 'Revisa tu correo: parece que está mal escrito' }, 400);
+
+  const sitio = urlSitio(req);
+  const orden = nuevaOrden();
+  const ua = (req.headers.get('user-agent') || '').slice(0, 180);
+  const ip = ipDe(req, context);
+  const fbp = String(datos.fbp || '').slice(0, 80);
+  const fbc = String(datos.fbc || '').slice(0, 200);
+
+  const pago = crearPago({
+    commerceOrder: orden,
+    subject: PRODUCTO.asunto,
+    amount: PRODUCTO.precio,
+    currency: PRODUCTO.moneda,
+    email,
+    urlConfirmation: `${sitio}/api/flow-confirmacion`,
+    urlReturn: `${sitio}/api/flow-retorno`,
+    optional: JSON.stringify({ n: nombre, fbp, fbc, ip, ua }),
+  });
+  const registro = conLimite(avisarGoogle('intento', { orden, nombre, email, monto: PRODUCTO.precio }), 3500);
+
+  const [rPago, rRegistro] = await Promise.allSettled([pago, registro]);
+  if (rRegistro.status === 'rejected') console.warn('No se pudo anotar el intento:', rRegistro.reason?.message);
+  if (rPago.status === 'rejected') {
+    console.error('Error al crear pago en Flow:', rPago.reason?.message);
+    return json({ ok: false, error: 'No pudimos abrir el pago. Intenta de nuevo en un minuto.' }, 502);
+  }
+  return json({ ok: true, url: rPago.value.urlPago, orden });
+};

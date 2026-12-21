@@ -1,0 +1,11 @@
+{
+  "name": "los-que-nos-quedamos-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Web de venta del libro Los que nos quedamos: cobro con Flow, entrega automatica por correo y aviso de compras a Meta.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

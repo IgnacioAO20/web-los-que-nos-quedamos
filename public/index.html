@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los que nos quedamos · Para hijos que cuidan a sus padres</title>
+<meta name="description" content="Un libro corto y cálido para quienes cuidan a su mamá o a su papá y sienten que lo hacen solas, mientras los hermanos no ayudan.">
+<meta property="og:title" content="Los que nos quedamos">
+<meta property="og:description" content="Para hijos que cuidan a sus padres cuando los hermanos no están.">
+<meta property="og:image" content="img/portada.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<script src="js/tienda.js" defer></script>
+<style>
+:root{--paper:#F6EEE2;--paper2:#EFE3D2;--ink:#2F2F2F;--soft:#625950;--terra:#C4704F;--salvia:#8A9A7B;--miel:#D9A441;--rule:rgba(138,154,123,.22);--margin:rgba(196,112,79,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:19px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;background:var(--paper)}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.12;margin:0 0 .45em;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--terra);line-height:1.05}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.narrow{max-width:700px}
+.ruled{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 46px,var(--margin) 46px,var(--margin) 48px,transparent 48px),repeating-linear-gradient(180deg,transparent 0 33px,var(--rule) 33px 34px)}
+.ruled .wrap{padding-left:70px}
+section{padding:70px 0;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;padding:20px 34px;border-radius:8px;min-height:64px;font-size:22px;box-shadow:4px 5px 0 #2F2F2F;transition:transform .15s;text-align:center;line-height:1.2}
+.btn.big{width:100%;max-width:520px;font-size:24px;padding:22px 26px}
+.btn small{display:block;font-weight:400;font-size:15px;opacity:.95}
+.btn .bt{display:flex;flex-direction:column}
+.cta{margin:30px 0 0}
+.fmt{display:inline-block;font-size:16px;font-weight:700;color:var(--ink);background:#fff8ec;border:2px dashed var(--terra);padding:7px 12px;border-radius:6px;margin:4px 0 14px;line-height:1.35}
+.cta .sub{font-size:15px;color:var(--soft);margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.cta .sub span::before{content:"✓ ";color:var(--terra);font-weight:700}
+.strike{text-decoration:line-through;text-decoration-color:var(--terra);text-decoration-thickness:2px;color:var(--soft)}
+.pricetag{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.pricetag{flex-direction:column;align-items:flex-start;gap:8px;margin:10px 0 6px}
+.pricetag .strike{font-size:22px}
+.pbig{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.pricetag b{font-family:Lora,serif;font-size:clamp(76px,16vw,96px);font-weight:700;color:var(--terra);line-height:.95;letter-spacing:-.02em}
+.cur{font-size:16px;font-weight:700;color:var(--soft);line-height:1.25;text-transform:uppercase;letter-spacing:.04em}
+.save{display:inline-block;background:var(--miel);color:#2F2F2F;font-weight:700;font-size:16px;padding:5px 12px;border-radius:4px;transform:rotate(-2deg)}
+.btn svg{width:28px;height:28px}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.big,.sticky .btn,.btn[data-buy]{animation:latido 3s ease-in-out infinite}
+@keyframes latido{0%,78%,100%{transform:scale(1)}86%{transform:scale(1.035)}93%{transform:scale(.995)}}
+@media(prefers-reduced-motion:reduce){.btn.big,.sticky .btn,.btn[data-buy]{animation:none}}
+.btn:focus-visible{outline:3px solid var(--miel);outline-offset:3px}
+.btn svg{flex:none}
+.scribble{position:relative;display:inline-block;white-space:nowrap;z-index:0}
+.scribble::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-.08em;height:.32em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14 C40 6 90 4 197 9 M8 17 C60 11 120 10 190 13' fill='none' stroke='%23D9A441' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;z-index:-1}
+.tape{position:relative}
+.tape::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(217,164,65,.55);box-shadow:0 1px 2px rgba(0,0,0,.08);z-index:2}
+.stain{position:absolute;width:150px;height:150px;border-radius:50%;border:9px solid rgba(160,110,60,.10);box-shadow:inset 0 0 0 3px rgba(160,110,60,.06),0 0 0 4px rgba(160,110,60,.05);pointer-events:none}
+
+.top{text-align:center;padding:9px 12px 8px;background:#9C4F33;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.top a{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);text-decoration:none}
+.top img{width:34px;height:auto}
+.top span{font-family:Quicksand,sans-serif;font-weight:600;font-size:16px;color:#fff;white-space:nowrap;letter-spacing:.05em}
+
+.hero{padding:34px 0 60px;background:var(--paper)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.hero-img{margin:0;order:2}
+.hero-img img{width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+.hero h1{font-size:clamp(38px,5.4vw,58px);color:var(--ink)}
+.hero h1 .hand{font-size:1.15em;display:block;margin-top:.12em}
+.hero .lead{font-size:21px;color:var(--soft);max-width:34ch}
+.kicker{font-size:30px;display:block;margin-bottom:6px}
+.hook{padding:60px 0}
+.hook h2{font-size:clamp(34px,5vw,52px)}
+.hook h2 .hand{font-size:1.12em;display:block;margin-top:.1em}
+.hook .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.phone{background:#ECE5DD;border-radius:30px;border:9px solid #2F2F2F;width:100%;max-width:360px;margin:0 auto;overflow:hidden;box-shadow:12px 16px 0 rgba(47,47,47,.12);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.35}
+.phone .bar{background:#5f7356;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.phone .av{width:34px;height:34px;border-radius:50%;background:#C4704F;display:grid;place-items:center}
+.phone .bar small{display:block;opacity:.8;font-size:12px}
+.msgs{padding:12px 10px 14px;display:flex;flex-direction:column;gap:7px}
+.day{align-self:center;background:#dfeaf0;color:#556;font-size:12px;padding:3px 10px;border-radius:7px;margin:4px 0}
+.m{max-width:82%;align-self:flex-start;background:#fff;padding:6px 9px 4px;border-radius:0 9px 9px 9px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.js .m{opacity:0;transform:translateY(8px)}
+.js .phone.play .m{animation:in .45s forwards}
+.m b{display:block;font-size:12.5px}
+.m .t{display:block;text-align:right;font-size:11px;color:#8a8a8a;margin-top:1px}
+.m.c b{color:#b5562f}.m.p b{color:#4f7a3a}
+.m.me{align-self:flex-end;background:#d9fdd3;border-radius:9px 0 9px 9px}
+.m.me .t::after{content:" ✓✓";color:#53bdeb}
+.m:nth-child(2){animation-delay:.2s}.m:nth-child(3){animation-delay:.7s}.m:nth-child(4){animation-delay:1.2s}.m:nth-child(5){animation-delay:1.7s}.m:nth-child(6){animation-delay:2.2s}.m:nth-child(7){animation-delay:3s}
+@keyframes in{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.js .m{animation:none!important;opacity:1;transform:none}}
+.hook .lead{font-size:21px;color:var(--soft);max-width:32ch}
+
+.list h2{font-size:clamp(30px,4.4vw,44px)}
+.date{font-family:Caveat,cursive;font-size:26px;color:var(--soft);margin-bottom:6px}
+.todo{list-style:none;padding:0;margin:22px 0 10px;max-width:720px}
+.todo li{display:grid;grid-template-columns:62px minmax(0,1fr) 70px;gap:10px;align-items:baseline;line-height:34px}
+.todo .h{font-family:Caveat,cursive;font-size:22px;color:var(--soft)}
+.todo .x{text-decoration:line-through;text-decoration-color:rgba(196,112,79,.75);text-decoration-thickness:2px}
+.todo .who{font-family:Caveat,cursive;font-weight:700;font-size:27px;color:var(--terra);transform:rotate(-4deg);text-align:center}
+.todo li.head{font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--salvia)}
+.todo li.head span:last-child{text-align:center}
+.todo li.last .x{text-decoration:none;font-weight:700}
+.todo li.last .who{color:var(--soft)}
+.after-list{font-family:Caveat,cursive;font-size:32px;color:var(--terra);margin-top:18px;transform:rotate(-1.5deg);max-width:24ch;line-height:1.15}
+
+.scene{padding:0;background:#F3EADC url(img/ilus-hija-madre.jpg) right center/auto 100% no-repeat;min-height:560px;display:flex;align-items:center}
+.scene .wrap{width:100%}
+.scene-t{max-width:38%}
+.scene h2{font-size:clamp(34px,4.6vw,52px);color:var(--ink)}
+.scene p{font-size:20px;color:var(--soft)}
+.scene-m{display:none}
+
+.stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center}
+.circled{position:relative;font-family:Lora,serif;font-size:clamp(70px,12vw,110px);font-weight:700;color:var(--terra);line-height:1;padding:20px 26px}
+.circled::before{content:"";position:absolute;inset:0;border:3px solid var(--terra);border-radius:50% 46% 52% 44%/48% 54% 44% 52%;transform:rotate(-6deg)}
+.stat p{font-size:21px;max-width:40ch;margin:0}
+.src{font-size:14px;color:var(--soft);margin-top:12px}
+
+.inside h2,.toc h2,.buy h2,.how h2,.faq h2{font-size:clamp(30px,4.4vw,44px)}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:44px}
+.pages figure{margin:0;background:#fff;padding:10px 10px 0;box-shadow:2px 8px 22px rgba(60,30,10,.16)}
+.pages figure:nth-child(1){transform:rotate(-2.5deg)}
+.pages figure:nth-child(2){transform:rotate(1.5deg) translateY(18px)}
+.pages figure:nth-child(3){transform:rotate(-1deg)}
+.pages figcaption{font-family:Caveat,cursive;font-size:23px;color:var(--soft);text-align:center;padding:8px 4px 10px;line-height:1.1}
+
+.benefits{background:var(--paper2)}
+.benefits h2{font-size:clamp(30px,4.4vw,44px)}
+.ben{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 44px}
+.ben li{position:relative;padding-left:46px;font-size:19px}
+.ben li::before{content:"";position:absolute;left:0;top:2px;width:30px;height:30px;border:2.5px solid var(--terra);border-radius:5px;transform:rotate(-3deg)}
+.ben li::after{content:"✓";position:absolute;left:5px;top:-12px;font-family:Caveat,cursive;font-weight:700;font-size:40px;color:var(--terra)}
+.ben b{display:block;font-family:Lora,serif;font-size:21px;line-height:1.25;margin-bottom:2px}
+.toc .part{font-family:Caveat,cursive;font-size:30px;color:var(--terra);margin:34px 0 4px;transform:rotate(-1deg);transform-origin:left}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px dashed rgba(98,89,80,.35)}
+.toc li span{font-family:Lora,serif;font-weight:700;font-size:24px;color:var(--salvia);line-height:1.2}
+.toc li b{font-family:Lora,serif;font-weight:600;font-size:21px;display:block;line-height:1.25;margin-bottom:2px}
+.toc li em{font-style:normal;color:var(--soft);font-size:17px}
+
+.gifts{background:var(--paper2)}
+.gifts .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.postit{background:#F3D98B;padding:30px 30px 22px;box-shadow:4px 10px 18px rgba(60,40,10,.18);transform:rotate(-1.5deg);max-width:440px}
+.postit h3{font-family:Caveat,cursive;font-weight:700;font-size:34px;color:#2F2F2F;margin-bottom:10px}
+.postit ol{margin:0;padding-left:1.3em;font-size:18px}
+.postit li{margin-bottom:8px}
+.gl li s{margin-left:8px;white-space:nowrap}
+.gl li s{white-space:nowrap}
+.gl s{font-size:15px;color:#7a5a20;text-decoration-color:var(--terra);text-decoration-thickness:2px}
+.postit u{text-decoration-color:var(--terra);text-decoration-thickness:3px}
+.free-tot{margin:14px 0 0;font-size:18px;border-top:2px dashed rgba(47,47,47,.3);padding-top:10px}
+.free-tot b{color:#a8461f;font-size:21px}
+.phones{display:flex;justify-content:center}
+.phones img{width:33%;border-radius:14px;border:5px solid #2F2F2F;box-shadow:0 12px 24px rgba(0,0,0,.18)}
+.phones img:nth-child(1){transform:rotate(-7deg) translateX(14px)}
+.phones img:nth-child(2){transform:translateY(-16px);z-index:1}
+.phones img:nth-child(3){transform:rotate(7deg) translateX(-14px)}
+
+.who2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.who2 h3{font-family:Caveat,cursive;font-size:34px;font-weight:700;color:var(--terra)}
+.who2 .no h3{color:var(--soft)}
+
+.buy{overflow:hidden}
+.buy .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px;align-items:center}
+.book3d{max-width:320px;width:100%;height:auto;aspect-ratio:148/210;object-fit:cover;margin:0 auto;box-shadow:-7px 0 0 #d9c7b0 inset,14px 20px 0 rgba(47,47,47,.10),0 18px 40px rgba(60,30,10,.25);transform:rotate(-3deg);border-radius:3px 9px 9px 3px}
+.offer{display:inline-block;background:var(--terra);color:#fff;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:4px;margin-bottom:14px;transform:rotate(-1.5deg)}
+.receipt{background:#fff;padding:22px 22px 18px;margin:8px 0 26px;box-shadow:2px 8px 20px rgba(60,30,10,.12);font-size:17px;position:relative}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,#fff 0) 0 0/14px 10px,linear-gradient(45deg,transparent 7px,#fff 0) 0 0/14px 10px}
+.receipt .r{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px dotted rgba(98,89,80,.35)}
+.receipt .r span:last-child{white-space:nowrap;color:var(--soft)}
+.receipt .tot{font-weight:700;border-bottom:none;padding-top:12px}
+.receipt .tot .strike{font-size:21px}
+.receipt .today{border:none;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:20px;text-align:center;padding-top:14px}
+.receipt .today span:last-child{font-family:Lora,serif;font-size:64px;font-weight:700;color:var(--terra);line-height:1;text-align:center}
+.receipt .today small{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+.saved{text-align:center;background:var(--miel);font-weight:700;font-size:19px;padding:8px;margin-top:10px;transform:rotate(-1deg)}
+.price{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:18px 0 6px}
+.price .now{font-family:Lora,serif;font-weight:700;font-size:66px;color:var(--terra);line-height:1;position:relative;padding:6px 14px}
+.price .now::before{content:"";position:absolute;inset:-6px -6px;border:3px solid var(--terra);border-radius:48% 52% 46% 54%/56% 44% 56% 44%;transform:rotate(-4deg)}
+.price .note{font-family:Caveat,cursive;font-size:25px;color:var(--soft);line-height:1.1}
+.incl{list-style:none;padding:0;margin:22px 0}
+.incl li{padding-left:34px;position:relative;margin-bottom:8px}
+.incl li::before{content:"✓";position:absolute;left:4px;top:-4px;font-family:Caveat,cursive;font-size:30px;color:var(--terra);font-weight:700}
+.small{font-size:15px;color:var(--soft);max-width:44ch;margin-top:16px}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:20px}
+.steps .n{font-family:Caveat,cursive;font-size:60px;font-weight:700;color:var(--terra);line-height:1}
+.steps b{font-family:Lora,serif;font-size:21px;display:block;margin:4px 0 6px}
+
+.free{background:#3a3029;color:#F6EEE2}
+.free .grid{display:grid;grid-template-columns:minmax(0,1.2fr) 220px;gap:44px;align-items:center}
+.free h2{color:#F6EEE2;font-size:clamp(30px,4.4vw,44px)}
+.free .hand{color:var(--miel);font-size:30px;display:block;margin-bottom:6px}
+.free img{transform:rotate(3deg);box-shadow:0 16px 30px rgba(0,0,0,.4)}
+.free .btn{background:var(--miel);color:#2F2F2F;box-shadow:3px 4px 0 #F6EEE2}
+
+.faq details{border-bottom:1px dashed rgba(98,89,80,.4);padding:16px 0}
+.faq summary{cursor:pointer;font-family:Lora,serif;font-weight:600;font-size:21px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:Caveat,cursive;font-size:34px;color:var(--terra);line-height:.8}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--soft)}
+
+footer{padding:50px 0 120px;font-size:15px;color:var(--soft);background:var(--paper2)}
+footer .sign{font-family:Caveat,cursive;font-size:34px;color:var(--terra);margin-bottom:10px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:9}
+.sticky .btn{width:100%;min-height:60px;padding:14px 16px;font-size:20px;gap:10px}
+
+@media(max-width:780px){
+ body{font-size:18px}
+ section{padding:52px 0}
+ .ruled{background-image:linear-gradient(90deg,transparent 18px,var(--margin) 18px,var(--margin) 20px,transparent 20px),repeating-linear-gradient(180deg,transparent 0 33px,var(--rule) 33px 34px)}
+ .ruled .wrap{padding-left:36px}
+ .hgrid{grid-template-columns:1fr;gap:26px}
+ .hero{padding-top:0}
+ .hero .wrap.hgrid{padding:0}
+ .hero-img{order:0}
+ .hero-t{margin-top:-60px;position:relative}
+ .hero-t{padding:0 22px}
+ .hook .grid,.gifts .grid,.buy .grid,.free .grid,.who2{grid-template-columns:1fr;gap:34px}
+ .phone{max-width:330px}
+ .todo li{grid-template-columns:44px minmax(0,1fr) 54px;gap:6px;font-size:17px;line-height:1.4;padding:7px 0}
+ .todo .h{font-size:20px}
+ .todo .who{font-size:24px}
+ .todo li.head{font-size:11.5px;letter-spacing:.04em}
+
+ .stat{grid-template-columns:1fr;gap:18px;justify-items:start}
+ .pages{grid-template-columns:1fr;gap:34px;max-width:290px;margin-left:auto;margin-right:auto}
+ .pages figure:nth-child(2){transform:rotate(1.5deg)}
+ .steps{grid-template-columns:1fr;gap:14px}
+ .ben{grid-template-columns:1fr}
+ .scene{background:#F3EADC;min-height:0;display:block;padding-bottom:40px}
+ .scene-m{display:block;width:100%}
+ .scene-t{max-width:none;margin-top:18px}
+ .free img{max-width:200px;margin:0 auto}
+ .book3d{max-width:290px}
+ .price .now{font-size:58px}
+ .sticky{display:block}
+}
+
+/* ---- Compra (ventana) y formulario de guía ---- */
+dialog.pagar{border:0;padding:0;border-radius:12px;max-width:min(460px,calc(100vw - 24px));width:100%;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.pagar::backdrop{background:rgba(47,47,47,.55)}
+.pagar .in{padding:26px 24px 22px;position:relative}
+.pagar .x{position:absolute;right:8px;top:6px;background:none;border:0;font-size:40px;line-height:1;color:var(--soft);cursor:pointer;width:52px;height:52px}
+.pagar .res{display:flex;gap:14px;align-items:center;margin:0 44px 14px 0}
+.pagar .res img{width:62px;border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.15)}
+.pagar .res b{display:block;font-family:Lora,serif;font-size:19px;line-height:1.2}
+.pagar .res span{font-size:16px;color:var(--soft)}
+.pagar h2{font-size:28px;margin:6px 0 12px}
+.pagar label,.guia-form label{display:block;font-weight:700;font-size:18px;margin:12px 0 4px}
+.pagar label small{font-weight:400;color:var(--soft);font-size:15px}
+.pagar input,.guia-form input{display:block;width:100%;font:inherit;font-size:20px;min-height:56px;padding:10px 14px;border:2px solid #b9ab98;border-radius:8px;background:#fff;color:var(--ink);margin-top:4px}
+.pagar input:focus,.guia-form input:focus{outline:3px solid var(--miel);outline-offset:1px;border-color:var(--terra)}
+.pagar .sug{font-size:17px;margin:8px 0 0;color:var(--ink)}
+.pagar .sug button{font:inherit;font-weight:700;color:var(--terra);background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px}
+.pagar .btn{width:100%;margin-top:18px;font-size:22px}
+.pagar .btn[disabled]{opacity:.7;cursor:wait;animation:none}
+.pagar .seg{font-size:15.5px;color:var(--soft);margin:12px 0 0;text-align:center}
+.pagar .err,.guia-form .msg{font-size:17px;margin:10px 0 0;font-weight:700}
+.pagar .err{color:#a33b1c}
+.guia-form{max-width:440px}
+.guia-form label{color:#F6EEE2}
+.guia-form .btn{margin-top:16px}
+.guia-form .msg.ok{color:var(--miel)}
+.guia-form .msg.no{color:#f3b9a3}
+button.btn{font-family:inherit;border:0;cursor:pointer}
+.trampa{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="#"><img src="img/logo-blanco.png" alt="" width="240" height="214"><span>Los que nos quedamos</span></a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hgrid">
+    <figure class="hero-img"><img src="img/hero.jpg" alt="Ilustración en acuarela: de noche, una mujer cansada se sienta sola en la cocina mientras su madre duerme en la pieza del fondo" width="800" height="1000"></figure>
+    <div class="hero-t">
+      <h1>Cuidas a tu mamá o a tu papá. <span class="hand">¿Y quién te cuida a ti?</span></h1>
+      <p class="lead">Un libro digital, corto y cálido para la hija o el hijo que cuida a sus padres y siente que lo hace sola.</p>
+      <p class="fmt">📱 Libro digital en PDF · Lo lees en tu celular · No es un libro de papel</p>
+      <div class="pricetag"><span class="strike">$14.990</span><div class="pbig"><b>$5.990</b><span class="cur">pesos chilenos · pago único</span></div><span class="save">Ahorras $9.000 (60% menos)</span></div>
+      <div class="cta"><a class="btn big" data-buy href="#pagar">Quiero el libro ahora</a>
+      <div class="sub"><span>Libro digital (PDF) + 5 regalos gratis</span><span>Te llega al instante a tu correo</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="list ruled">
+  <div class="wrap">
+    <div class="date">martes, un día cualquiera</div>
+    <h2>Tu lista de hoy</h2>
+    <ul class="todo">
+      <li class="head"><span>Hora</span><span>Qué hay que hacer</span><span>¿Quién?</span></li>
+      <li><span class="h">7:00</span><span class="x">Medicamentos de la mañana</span><span class="who">Yo</span></li>
+      <li><span class="h">9:30</span><span class="x">Pedir hora al médico (otra vez)</span><span class="who">Yo</span></li>
+      <li><span class="h">12:00</span><span class="x">Almuerzo, baño, cambiar sábanas</span><span class="who">Yo</span></li>
+      <li><span class="h">15:00</span><span class="x">Farmacia y trámites</span><span class="who">Yo</span></li>
+      <li><span class="h">18:00</span><span class="x">Contarles a mis hermanos cómo está</span><span class="who">Yo</span></li>
+      <li><span class="h">21:00</span><span class="x">Escuchar que "deberías hacerlo distinto"</span><span class="who">Yo</span></li>
+      <li class="last"><span class="h">23:40</span><span class="x">¿Y quién me cuida a mí?</span><span class="who">…</span></li>
+    </ul>
+    <p class="after-list">Si esta lista se parece a tu día, este libro es para ti.</p>
+    <div class="cta"><a class="btn big" data-buy href="#pagar">Sí, lo quiero por $5.990</a></div>
+  </div>
+</section>
+
+<section class="hook ruled">
+  <div class="wrap grid">
+    <div class="phone" role="img" aria-label="Chat del grupo de hermanos: todos preguntan, pero nadie puede ayudar, y ella responde Estoy bien a las 23:41">
+      <div class="bar"><div class="av">🏠</div><div><b>Hermanos</b><small>Carlos, Paula, Tú</small></div></div>
+      <div class="msgs">
+        <span class="day">HOY</span>
+        <div class="m c"><b>Carlos</b>¿Cómo amaneció la mamá? 🙏<span class="t">10:14</span></div>
+        <div class="m p"><b>Paula</b>Avísame cualquier cosa, hermana ❤️<span class="t">10:20</span></div>
+        <div class="m c"><b>Carlos</b>Este fin de semana no puedo, tengo un cumpleaños<span class="t">18:02</span></div>
+        <div class="m p"><b>Paula</b>Yo tampoco 😔<span class="t">18:05</span></div>
+        <div class="m c"><b>Carlos</b>Oye, ¿y por qué no la llevaste al otro médico?<span class="t">21:30</span></div>
+        <div class="m me">Estoy bien.<span class="t">23:41</span></div>
+      </div>
+    </div>
+    <div>
+      <span class="hand kicker">¿Tienes hermanos?</span>
+      <h2>Todos preguntan. <span class="hand">Pero la que se queda eres tú.</span></h2>
+      <p class="lead">"Avísame cualquier cosa", "este fin de semana no puedo", "¿por qué no la llevaste al otro médico?". Y tú, a las 23:41, respondes "estoy bien". El libro dedica cuatro capítulos a esto: cómo pedir ayuda concreta, poner límites a los que opinan y no ayudan, y qué hacer cuando el que nunca viene es el favorito.</p>
+      <a class="btn big" data-buy href="#pagar">Quiero el libro · $5.990</a>
+    </div>
+  </div>
+</section>
+
+<section class="scene">
+  <img class="scene-m" src="img/ilus-hija-madre-movil.jpg" alt="Ilustración en acuarela: una hija peina con cariño a su madre anciana en la cocina" loading="lazy">
+  <div class="wrap">
+    <div class="scene-t">
+      <h2>Somos miles los que nos quedamos.</h2>
+      <p>Los que estamos todos los días. Los que nadie ve. Este libro está escrito para nosotros.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ruled">
+  <div class="wrap stat">
+    <div class="circled">86%</div>
+    <div>
+      <p>de las personas cuidadoras registradas en Chile son mujeres, con una edad promedio de 52 años. No eres la única.</p>
+      <div class="src">Fuente: Subsecretaría de Evaluación Social, febrero 2025.</div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="wrap">
+    <h2>Lo que vas a <span class="scribble">lograr</span></h2>
+    <ul class="ben">
+      <li><b>Dejar de cargar sola con todo.</b> Sabrás cómo repartir las tareas para que tus hermanos también se hagan cargo.</li>
+      <li><b>Hablar con tus hermanos sin terminar peleando.</b> Con frases y mensajes listos para usar.</li>
+      <li><b>Poner límites sin sentirte mala persona.</b> A los que opinan pero no ayudan.</li>
+      <li><b>Soltar la culpa.</b> Entenderás por qué te pasa lo que sientes y que no es tu culpa.</li>
+      <li><b>Ordenar el dinero y los papeles</b> de tu mamá o tu papá antes de que haya problemas.</li>
+      <li><b>Recuperar un poco de tiempo para ti,</b> sin abandonar a nadie.</li>
+      <li><b>Sentirte acompañada.</b> Leerás historias de personas que viven lo mismo que tú.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="inside">
+  <div class="stain" style="right:6%;top:40px"></div>
+  <div class="wrap">
+    <h2>Mira por <span class="scribble">dentro</span></h2>
+    <p>63 páginas con letra grande e ilustraciones. Todo se hace en un cuaderno o en el celular, sin imprimir nada.</p>
+    <div class="pages">
+      <figure class="tape"><img src="img/pag-capitulo.jpg" alt="Página de inicio del capítulo 1" loading="lazy"><figcaption>cada capítulo empieza con una historia</figcaption></figure>
+      <figure class="tape"><img src="img/pag-ejercicio.jpg" alt="Página con un ejercicio y un ejemplo lleno" loading="lazy"><figcaption>ejercicios con un ejemplo ya lleno</figcaption></figure>
+      <figure class="tape"><img src="img/pag-plan.jpg" alt="Página del plan de 30 días" loading="lazy"><figcaption>un plan de 30 días para empezar</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="toc ruled">
+  <div class="wrap narrow">
+    <h2>Lo que vas a encontrar</h2>
+    <p>9 capítulos cortos, de unos 15 minutos cada uno. Puedes leerlos en el orden que necesites.</p>
+    <div id="chapters"></div>
+    <div class="cta"><a class="btn big" data-buy href="#pagar">Quiero leerlo hoy</a></div>
+  </div>
+</section>
+
+<section class="gifts">
+  <div class="wrap grid">
+    <div class="postit">
+      <h3>Y además, te llevas 5 regalos <u>gratis</u>:</h3>
+      <ol class="gl">
+        <li><span>Mensajes listos para pedir ayuda a tus hermanos por WhatsApp</span><s>$1.500</s></li>
+        <li><span>El plan de la reunión familiar en una imagen</span><s>$1.000</s></li>
+        <li><span>Tarjetas con frases para poner límites</span><s>$1.500</s></li>
+        <li><span>La lista de papeles importantes de tu mamá o tu papá</span><s>$1.000</s></li>
+        <li><span>30 mensajes de ánimo, uno para cada día</span><s>$2.000</s></li>
+      </ol>
+      <p class="free-tot">Valor de los regalos: <s>$7.000</s> <b>Hoy: GRATIS</b></p>
+    </div>
+    <div class="phones">
+      <img src="img/regalo-whatsapp.jpg" alt="Ejemplo de mensaje para WhatsApp" loading="lazy">
+      <img src="img/regalo-limites.jpg" alt="Ejemplo de tarjeta de límites" loading="lazy">
+      <img src="img/regalo-animo.jpg" alt="Ejemplo de mensaje de ánimo" loading="lazy">
+    </div>
+    <div class="cta" style="grid-column:1/-1;text-align:center"><a class="btn big" data-buy href="#pagar">Quiero el libro + 5 regalos gratis</a></div>
+  </div>
+</section>
+
+<section class="ruled">
+  <div class="wrap who2">
+    <div>
+      <h3>Es para ti si…</h3>
+      <p>Cuidas a uno o a los dos padres, sientes que lo haces sola o solo, y quieres ordenar a tu familia y cuidarte sin culpa.</p>
+    </div>
+    <div class="no">
+      <h3>No es…</h3>
+      <p>Un libro médico ni legal. No reemplaza a un médico, un psicólogo ni un abogado. Te acompaña y te da ideas claras para el día a día.</p>
+    </div>
+  </div>
+</section>
+
+<section id="comprar" class="buy">
+  <div class="stain" style="left:-30px;bottom:40px"></div>
+  <div class="wrap grid">
+    <img class="book3d" src="img/portada.jpg" alt="Portada del libro Los que nos quedamos" width="310" height="440">
+    <div>
+      <span class="offer">Oferta de lanzamiento</span>
+      <h2>Todo lo que te llevas hoy</h2>
+      <div class="receipt">
+        <div class="r"><span>Libro digital "Los que nos quedamos" (PDF, 63 páginas)</span><span>$7.990</span></div>
+        <div class="r"><span>Regalo 1: Mensajes para WhatsApp</span><span>$1.500</span></div>
+        <div class="r"><span>Regalo 2: Plan de la reunión familiar</span><span>$1.000</span></div>
+        <div class="r"><span>Regalo 3: Tarjetas de límites</span><span>$1.500</span></div>
+        <div class="r"><span>Regalo 4: Lista de papeles importantes</span><span>$1.000</span></div>
+        <div class="r"><span>Regalo 5: 30 mensajes de ánimo</span><span>$2.000</span></div>
+        <div class="r tot"><span>Valor total</span><span class="strike">$14.990</span></div>
+        <div class="r today"><span>Hoy pagas solo</span><span>$5.990<small>pesos chilenos</small></span></div>
+        <div class="saved">Ahorras $9.000 (60% menos)</div>
+      </div>
+      <a class="btn big" data-buy href="#pagar"><span class="bt">Comprar ahora<small>Pago único de $5.990 pesos chilenos</small></span></a>
+      <div class="cta" style="margin-top:0"><div class="sub"><span>Tarjeta, transferencia o MACH</span><span>Te llega al instante a tu correo</span><span>Se lee en el celular</span><span>Es digital: no hay envío a domicilio</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="how ruled">
+  <div class="wrap">
+    <h2>Así de fácil</h2>
+    <div class="steps">
+      <div><div class="n">1.</div><b>Toca el botón</b>Escribe tu nombre y tu correo. Ahí te va a llegar el libro.</div>
+      <div><div class="n">2.</div><b>Paga $5.990</b>Con tarjeta de débito o crédito (Webpay), transferencia desde tu banco o MACH. El pago es seguro, con Flow.</div>
+      <div><div class="n">3.</div><b>Recíbelo al instante</b>Te llega a tu correo el libro y los 5 regalos. Lo abres en tu celular y empiezas a leer.</div>
+    </div>
+  </div>
+</section>
+
+<section class="free">
+  <div class="wrap grid">
+    <div>
+      <span class="hand">¿Aún no te decides?</span>
+      <h2>Empieza con la guía gratis</h2>
+      <p><b>"7 señales de que estás agotada de cuidar"</b>, con qué hacer con cada una. Se lee en 10 minutos.</p>
+      <form class="guia-form" id="guiaForm" novalidate>
+        <label>Tu nombre<input name="nombre" autocomplete="given-name" required maxlength="60"></label>
+        <label>Tu correo<input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120"></label>
+        <input name="sitio" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Envíenme la guía gratis</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <img src="img/portada-guia.jpg" alt="Portada de la guía gratis 7 señales de que estás agotada de cuidar" loading="lazy">
+  </div>
+</section>
+
+<section class="faq ruled">
+  <div class="wrap narrow">
+    <h2>Preguntas frecuentes</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sign">Ya no estás sola.</div>
+    <p><b>Los que nos quedamos</b>. Escrito para y desde la experiencia de quienes cuidan.</p>
+    <p>Instagram, TikTok y Facebook: @losquenosquedamos.cuidar · Dudas: <a href="mailto:losquenosquedamoscontacto@gmail.com">losquenosquedamoscontacto@gmail.com</a></p>
+    <p>Si sientes que ya no puedes más, busca ayuda hoy. En Chile, la línea de prevención del suicidio es *4141.</p>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn" data-buy href="#pagar"><span class="strike" style="color:#f3d9cb;font-weight:400;font-size:18px">$14.990</span> Quiero el libro · $5.990</a></div>
+
+<dialog class="pagar" id="pagar" aria-labelledby="pagarTit">
+  <form class="in" id="pagarForm" novalidate>
+    <button type="button" class="x" data-cerrar aria-label="Cerrar">×</button>
+    <div class="res"><img src="img/portada.jpg" alt="" width="62" height="88"><div><b>Libro "Los que nos quedamos" + 5 regalos</b><span>Pago único de $5.990 pesos chilenos</span></div></div>
+    <h2 id="pagarTit">Ya casi es tuyo</h2>
+    <label>¿Cómo te llamas?<input name="nombre" autocomplete="name" required maxlength="60"></label>
+    <label>Tu correo <small>(ahí te llega el libro)</small><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120"></label>
+    <p class="sug" hidden></p>
+    <button class="btn big" type="submit">Ir a pagar $5.990</button>
+    <p class="err" role="alert"></p>
+    <p class="seg">🔒 Pagas en la página segura de Flow: tarjeta (Webpay), transferencia o MACH.</p>
+  </form>
+</dialog>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const ph=document.querySelector('.phone');
+if('IntersectionObserver' in window){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ph.classList.add('play');o.disconnect()}},{threshold:.35}).observe(ph)}else ph.classList.add('play');
+const parts=[
+ ["lo que nadie ve",[["1","El hijo que se quedó","Por qué todo cayó en ti y por qué tus hermanos se alejan."],["2","El cuidador invisible","Anota todo lo que haces y deja de restarle importancia."]]],
+ ["la familia",[["3","Cuando el hijo que nunca viene es el favorito","Cómo no tomarlo como un juicio sobre ti."],["4","Los que opinan pero no ayudan","Frases para poner límites con cariño."],["5","La conversación con los hermanos","Un paso a paso para pedir ayuda concreta."],["6","Dinero, herencia y papeles","Qué ordenar y cuándo consultar a un abogado."]]],
+ ["tú",[["7","Tu cuerpo y tu soledad","Señales de agotamiento y cómo salir del aislamiento."],["8","Cuidar con amor sin desaparecer","Espacios propios sin culpa."],["9","Cuando llegue el final","El duelo, el alivio y volver a vivir."]]]
+];
+document.getElementById('chapters').innerHTML=parts.map(([p,cs],i)=>`<div class="part">Parte ${i+1}: ${p}</div><ol>${cs.map(([n,t,d])=>`<li><span>${n}</span><div><b>${t}</b><em>${d}</em></div></li>`).join('')}</ol>`).join('');
+const faq=[
+ ["¿Es un libro de papel?","No. Es un libro digital en PDF. Te llega a tu correo y lo lees en el celular, la tablet o el computador. No se envía nada a tu casa, así que no necesitas darnos tu dirección."],
+ ["¿Cómo lo recibo?","Por correo, al instante. Apenas pagas te llega un correo con el libro en PDF y un botón para ver los 5 regalos. Si no lo ves en unos minutos, revisa las carpetas de spam o promociones."],
+ ["¿Por qué cuesta $5.990 si vale $14.990?","Es nuestro precio de lanzamiento. Queremos que llegue a muchas personas que cuidan, por eso hoy el libro con los 5 regalos cuesta $5.990."],
+ ["¿Cómo pago?","Con tarjeta de débito o crédito (Webpay), transferencia desde tu banco o la app MACH. El pago lo procesa Flow, una plataforma chilena de pagos. Nosotros nunca vemos los datos de tu tarjeta."],
+ ["¿Y si pagué y no me llegó?","Revisa primero las carpetas de spam o promociones de tu correo. Si no está, escríbenos a losquenosquedamoscontacto@gmail.com con tu nombre y te lo enviamos."],
+ ["¿Puedo leerlo en el celular?","Sí. Está hecho con letra grande y capítulos cortos para leerlo en el teléfono. No necesitas imprimir nada."],
+ ["Vivo fuera de Chile, ¿puedo comprarlo?","Por ahora el pago funciona con medios de pago de Chile. Si vives en otro país, escríbenos a losquenosquedamoscontacto@gmail.com y te avisamos apenas abramos otros países."],
+ ["¿Me sirve si soy hija única o hijo único?","Sí. Hay capítulos sobre el cansancio, la soledad, la culpa y el duelo que sirven aunque no tengas hermanos."],
+ ["¿Reemplaza la ayuda profesional?","No. Es compañía y guía práctica. Al final incluye teléfonos de ayuda de Chile, México, Colombia, Argentina y Perú."],
+ ["¿Habla de Alzheimer o demencia?","Se centra en quien cuida, no en la enfermedad. Sirve cualquiera sea la condición de tu mamá o tu papá."]
+];
+document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>

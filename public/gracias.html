@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>¡Gracias por tu compra! · Los que nos quedamos</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Lora:wght@600&display=swap" rel="stylesheet">
+<script src="js/tienda.js" defer></script>
+<style>
+:root{--paper:#F6EEE2;--ink:#2F2F2F;--soft:#625950;--terra:#C4704F;--miel:#D9A441;--rule:rgba(138,154,123,.22);--margin:rgba(196,112,79,.35)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:19px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 28px,var(--margin) 28px,var(--margin) 30px,transparent 30px),repeating-linear-gradient(180deg,transparent 0 33px,var(--rule) 33px 34px)}
+header{background:#9C4F33;padding:14px 20px;text-align:center}
+header a{color:#fff;text-decoration:none;font-family:Lora,serif;font-weight:600;font-size:20px;display:inline-flex;align-items:center;gap:10px}
+header img{width:36px}
+main{max-width:620px;margin:0 auto;padding:40px 22px 60px 46px}
+h1{font-family:Lora,Georgia,serif;font-weight:600;font-size:34px;line-height:1.15;margin:0 0 14px}
+.hand{font-family:Caveat,cursive;color:var(--terra);font-size:34px;line-height:1.1;display:block;margin-bottom:6px}
+ol{padding-left:24px} li{margin-bottom:10px}
+.box{background:#fff;border-radius:10px;padding:18px 20px;margin:22px 0;box-shadow:3px 4px 0 rgba(47,47,47,.12)}
+.btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;font-size:21px;padding:16px 26px;border-radius:8px;box-shadow:4px 5px 0 #2F2F2F;margin-top:8px}
+small,.soft{color:var(--soft);font-size:16px}
+a{color:var(--terra)}
+</style>
+</head>
+<body data-pagina="gracias">
+<header><a href="/"><img src="img/logo-blanco.png" alt="">Los que nos quedamos</a></header>
+<main>
+<span class="hand">¡Gracias! Tu pago está listo 💛</span>
+<h1>Revisa tu correo: tu libro ya va en camino</h1>
+<div class="box">
+<ol>
+<li>Abre el correo que usaste para pagar. Te llega un mensaje de <b>Los que nos quedamos</b> en unos minutos.</li>
+<li>El <b>libro va adjunto</b> (un archivo PDF). Tócalo para abrirlo en tu celular.</li>
+<li>En el mismo correo está el botón <b>"Ver mis 5 regalos"</b>.</li>
+</ol>
+</div>
+<p>Si no lo ves en 10 minutos, revisa las carpetas de <b>spam</b> o <b>promociones</b>. Si tampoco está ahí, escríbenos y te lo enviamos.</p>
+<p class="soft">N° de compra: <span id="nOrden">—</span></p>
+<p class="soft" style="margin-top:34px">¿Dudas? Escríbenos a <a href="mailto:losquenosquedamoscontacto@gmail.com">losquenosquedamoscontacto@gmail.com</a></p>
+</main>
+</body>
+</html>
