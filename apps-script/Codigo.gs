@@ -9,7 +9,7 @@
  * SOLO TIENES QUE CAMBIAR LO QUE ESTÁ EN "CONFIG" (las 5 líneas de abajo).
  */
 const CONFIG = {
-  SECRETO: 'lqnq-gFTCs5L_Y1CHCtQpPAUR--vE9K9SPlDJ',          // la misma que pongas en Netlify como APPS_SCRIPT_SECRET
+  SECRETO: 'PEGA_AQUI_LA_CLAVE_SECRETA',          // la misma que pongas en Netlify como APPS_SCRIPT_SECRET
   ID_PDF_LIBRO: 'PEGA_AQUI_EL_ID_DEL_PDF_DEL_LIBRO', // de Google Drive (ver la guía)
   ID_PDF_GUIA: 'PEGA_AQUI_EL_ID_DEL_PDF_GRATIS',     // de Google Drive
   ENLACE_REGALOS: 'PEGA_AQUI_EL_ENLACE_DE_LA_CARPETA_DE_REGALOS',
