@@ -13,6 +13,9 @@ process.env.META_PIXEL_ID = '123';
 process.env.META_CAPI_TOKEN = 'tok';
 
 const { firmar } = await import('../netlify/functions/lib/flow.mjs');
+const { usarAlmacen } = await import('../netlify/functions/lib/ordenes.mjs');
+const memoria = new Map();
+usarAlmacen({ setJSON: async (k, v) => { memoria.set(k, v); }, get: async (k) => memoria.get(k) ?? null });
 const crearPago = (await import('../netlify/functions/crear-pago.mjs')).default;
 const confirmacion = (await import('../netlify/functions/flow-confirmacion.mjs')).default;
 const retorno = (await import('../netlify/functions/flow-retorno.mjs')).default;
@@ -68,11 +71,24 @@ test('crear pago: firma válida, datos correctos y anota el intento', async () =
   assert.equal(c.p.email, 'ana@gmail.com');
   assert.equal(c.p.urlConfirmation, 'https://ejemplo.netlify.app/api/flow-confirmacion');
   assert.equal(c.p.urlReturn, 'https://ejemplo.netlify.app/api/flow-retorno');
-  assert.equal(JSON.parse(c.p.optional).n, 'Ana Pérez');
-  assert.equal(JSON.parse(c.p.optional).ip, '9.9.9.9');
+  assert.equal(c.p.optional, undefined, 'Flow no debe recibir datos que muestra en pantalla');
+  const guardado = memoria.get(JSON.parse(JSON.stringify(j)).orden);
+  assert.equal(guardado.n, 'Ana Pérez');
+  assert.equal(guardado.ip, '9.9.9.9');
   const g = llamadas.find((l) => l.a === 'google');
   assert.equal(g.d.accion, 'intento');
   assert.equal(g.d.secreto, 'clave-google');
+});
+
+test('confirmación: usa el nombre guardado de la orden (sin optional en Flow)', async () => {
+  memoria.set('LQNQ-2', { n: 'Rosa Díaz', ip: '5.5.5.5', ua: 'UA2', fbp: '', fbc: '' });
+  estadoFlow = { ...estadoFlow, commerceOrder: 'LQNQ-2', optional: undefined };
+  const r = await confirmacion(post('/api/flow-confirmacion', 'token=TOK123', 'application/x-www-form-urlencoded'));
+  assert.equal(r.status, 200);
+  const g = llamadas.find((l) => l.a === 'google');
+  assert.equal(g.d.nombre, 'Rosa Díaz');
+  const ev = llamadas.find((l) => l.a === 'meta').d.data[0];
+  assert.equal(ev.user_data.client_ip_address, '5.5.5.5');
 });
 
 test('crear pago: correo mal escrito se rechaza sin llamar a Flow', async () => {

@@ -4,6 +4,7 @@
 import { PRODUCTO, json, urlSitio, limpiarEmail, limpiarNombre, nuevaOrden, ipDe } from './lib/config.mjs';
 import { crearPago } from './lib/flow.mjs';
 import { avisarGoogle } from './lib/entrega.mjs';
+import { guardarOrden } from './lib/ordenes.mjs';
 
 const conLimite = (promesa, ms) => Promise.race([promesa, new Promise((_, no) => setTimeout(() => no(new Error('tiempo')), ms))]);
 
@@ -24,6 +25,9 @@ export default async (req, context) => {
   const fbp = String(datos.fbp || '').slice(0, 80);
   const fbc = String(datos.fbc || '').slice(0, 200);
 
+  // Primero se guardan nombre y datos para Meta (Flow no debe mostrarlos).
+  await conLimite(guardarOrden(orden, { n: nombre, fbp, fbc, ip, ua }), 2500).catch(() => {});
+
   const pago = crearPago({
     commerceOrder: orden,
     subject: PRODUCTO.asunto,
@@ -32,7 +36,6 @@ export default async (req, context) => {
     email,
     urlConfirmation: `${sitio}/api/flow-confirmacion`,
     urlReturn: `${sitio}/api/flow-retorno`,
-    optional: JSON.stringify({ n: nombre, fbp, fbc, ip, ua }),
   });
   const registro = conLimite(avisarGoogle('intento', { orden, nombre, email, monto: PRODUCTO.precio }), 3500);
 

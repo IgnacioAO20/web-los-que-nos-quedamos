@@ -4,6 +4,7 @@ import { PRODUCTO, urlSitio } from './lib/config.mjs';
 import { estadoPago, leerToken, leerOpcional, ESTADO } from './lib/flow.mjs';
 import { avisarGoogle } from './lib/entrega.mjs';
 import { enviarEventoMeta } from './lib/meta.mjs';
+import { leerOrden } from './lib/ordenes.mjs';
 
 const texto = (t, status = 200) => new Response(t, { status, headers: { 'content-type': 'text/plain' } });
 
@@ -25,7 +26,8 @@ export default async (req) => {
     return texto('ok');
   }
 
-  const extra = leerOpcional(estado);
+  const guardado = await leerOrden(estado.commerceOrder);
+  const extra = Object.keys(guardado).length ? guardado : leerOpcional(estado); // órdenes antiguas traen los datos en Flow
   const email = String(estado.payer || '').toLowerCase();
   let r;
   try {
