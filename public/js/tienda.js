@@ -1,7 +1,7 @@
 /* Los que nos quedamos · compra, guía gratis y píxel de Meta */
 (() => {
   // Cuando tengas tu píxel de Meta, pega aquí su número (solo números). Vacío = sin píxel.
-  const PIXEL_ID = '';
+  const PIXEL_ID = '2106959336941518';
   const PRECIO = 5990;
 
   // ---------- Píxel de Meta ----------
