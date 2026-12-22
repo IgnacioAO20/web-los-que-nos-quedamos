@@ -280,6 +280,10 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
 
 /* ---- Versión simple: letra más grande y menos pasos ---- */
 .sticky.oculto{visibility:hidden}
+/* En la misma fila del aviso de Netlify (abajo a la derecha), para tapar lo menos posible */
+.sticky{left:12px;right:auto;bottom:16px}
+.sticky .btn{width:auto;min-height:44px;padding:8px 14px;font-size:17px;box-shadow:2px 3px 0 #2F2F2F;animation:none;white-space:nowrap}
+@media(max-width:380px){.sticky{left:8px}.sticky .btn{font-size:15.5px;padding:8px}}
 .caps{margin:40px 0 0;border-top:1px dashed rgba(98,89,80,.4);border-bottom:1px dashed rgba(98,89,80,.4);padding:16px 0}
 .caps summary{cursor:pointer;font-family:Lora,serif;font-weight:600;font-size:22px;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
 .caps summary::-webkit-details-marker{display:none}
@@ -319,7 +323,7 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
     <figure class="hero-img"><img src="img/hero.jpg" alt="Ilustración en acuarela: de noche, una mujer cansada se sienta sola en la cocina mientras su madre duerme en la pieza del fondo" width="800" height="1000"></figure>
     <div class="hero-t">
       <h1>Cuidas a tu mamá o a tu papá. <span class="hand">¿Y quién te cuida a ti?</span></h1>
-      <p class="lead">Un libro para la hija o el hijo que cuida, y siente que lo hace sola.</p>
+      <p class="lead">Un libro para la hija o el hijo que cuida, y siente que lo hace sin ayuda.</p>
       <div class="pricetag"><span class="strike">$14.990</span><div class="pbig"><b>$5.990</b></div><span class="save">Ahorras $9.000</span></div>
       <div class="cta"><a class="btn big" id="heroBtn" data-buy href="#pagar">Quiero el libro</a>
       <div class="sub"><span>Lo lees en tu celular (no es de papel)</span><span>Con 5 regalos gratis</span><span>Un solo pago</span></div></div>
@@ -461,7 +465,7 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
   </div>
 </footer>
 
-<div class="sticky" id="fijo"><a class="btn" data-buy href="#pagar"><span class="strike" style="color:#f3d9cb;font-weight:400;font-size:18px">$14.990</span> Quiero el libro · $5.990</a></div>
+<div class="sticky oculto" id="fijo"><a class="btn" data-buy href="#pagar">Comprar $5.990</a></div>
 
 <dialog class="pagar" id="pagar" aria-labelledby="pagarTit">
   <form class="in" id="pagarForm" data-clarity-mask="true" novalidate>
@@ -482,8 +486,10 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
 document.documentElement.classList.add('js');
 const ph=document.querySelector('.phone');
 if('IntersectionObserver' in window){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ph.classList.add('play');o.disconnect()}},{threshold:.35}).observe(ph)}else ph.classList.add('play');
-const fijo=document.getElementById('fijo'),hb=document.getElementById('heroBtn');
-if('IntersectionObserver' in window)new IntersectionObserver(e=>fijo.classList.toggle('oculto',e[0].isIntersecting)).observe(hb);
+// Botón fijo: solo aparece cuando no hay otro botón de compra a la vista, y nunca al entrar.
+const fijo=document.getElementById('fijo'),aLaVista=new Set();
+if('IntersectionObserver' in window){let empezo=false;const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?aLaVista.add(e.target):aLaVista.delete(e.target));empezo=empezo||scrollY>400;fijo.classList.toggle('oculto',aLaVista.size>0||!empezo)});
+document.querySelectorAll('main .btn[data-buy],#video,.free,footer').forEach(b=>o.observe(b))}
 const parts=[
  ["lo que nadie ve",[["1","El hijo que se quedó","Por qué todo cayó en ti y por qué tus hermanos se alejan."],["2","El cuidador invisible","Anota todo lo que haces y deja de restarle importancia."]]],
  ["la familia",[["3","Cuando el hijo que nunca viene es el favorito","Cómo no tomarlo como un juicio sobre ti."],["4","Los que opinan pero no ayudan","Frases para poner límites con cariño."],["5","La conversación con los hermanos","Un paso a paso para pedir ayuda concreta."],["6","Dinero, herencia y papeles","Qué ordenar y cuándo consultar a un abogado."]]],
