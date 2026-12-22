@@ -267,6 +267,16 @@ dialog.pagar::backdrop{background:rgba(47,47,47,.55)}
 .guia-form .msg.no{color:#f3b9a3}
 button.btn{font-family:inherit;border:0;cursor:pointer}
 .trampa{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.vid{text-align:center;padding:56px 0 60px;background:var(--paper2)}
+.vid h2{font-size:clamp(30px,6vw,40px)}
+.vid h2 .hand{display:block;font-size:1.05em;margin-top:.12em}
+.vbox{position:relative;width:100%;max-width:360px;margin:22px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(60,40,20,.25);background:#000;aspect-ratio:9/16}
+.vbox video{width:100%;height:100%;display:block;object-fit:cover}
+.vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;background:rgba(0,0,0,.18);color:#fff;font:700 20px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.vplay span:first-child{width:92px;height:92px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.vplay span:first-child::after{content:"";border-left:30px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
+.vplay span:last-child{background:rgba(0,0,0,.55);padding:6px 14px;border-radius:20px;font-size:17px}
+.vid .cta{display:flex;justify-content:center}
 </style>
 </head>
 <body>
@@ -289,6 +299,18 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
     </div>
   </div>
 </section>
+
+<section class="vid" id="video">
+  <div class="wrap">
+    <h2>Antes de seguir, escucha esto <span class="hand">Un mensaje para ti, que te quedaste</span></h2>
+    <div class="vbox">
+      <video id="vMarta" src="video/marta.mp4" poster="video/marta-poster.jpg" preload="none" playsinline controls controlslist="nodownload"></video>
+      <button class="vplay" type="button" aria-label="Ver el video con sonido"><span></span><span>Toca para ver (35 segundos)</span></button>
+    </div>
+    <div class="cta"><a class="btn big" data-buy href="#pagar">Lo quiero por $5.990</a></div>
+  </div>
+</section>
+<script>(function(){var v=document.getElementById('vMarta'),b=document.querySelector('.vplay');if(!v||!b)return;v.removeAttribute('controls');b.addEventListener('click',function(){b.style.display='none';v.setAttribute('controls','');v.muted=false;v.play();try{if(window.fbq)fbq('trackCustom','VideoPlay')}catch(e){}});})();</script>
 
 <section class="list ruled">
   <div class="wrap">
