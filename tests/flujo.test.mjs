@@ -14,12 +14,19 @@ process.env.META_CAPI_TOKEN = 'tok';
 
 const { firmar } = await import('../netlify/functions/lib/flow.mjs');
 const { usarAlmacen } = await import('../netlify/functions/lib/ordenes.mjs');
+const { usarAlmacenArchivos } = await import('../netlify/functions/lib/archivos.mjs');
+const archivos = new Map();
+usarAlmacenArchivos({
+  set: async (k, v, o) => { archivos.set(k, { data: v, metadata: o?.metadata }); },
+  getWithMetadata: async (k) => archivos.get(k) ?? null,
+});
 const memoria = new Map();
 usarAlmacen({ setJSON: async (k, v) => { memoria.set(k, v); }, get: async (k) => memoria.get(k) ?? null });
 const crearPago = (await import('../netlify/functions/crear-pago.mjs')).default;
 const confirmacion = (await import('../netlify/functions/flow-confirmacion.mjs')).default;
 const retorno = (await import('../netlify/functions/flow-retorno.mjs')).default;
 const guia = (await import('../netlify/functions/guia-gratis.mjs')).default;
+const descarga = (await import('../netlify/functions/descarga.mjs')).default;
 
 let llamadas, estadoFlow, respuestaGoogle;
 const firmaOk = (params) => params.s === firmar(params, 'secreto-prueba');
@@ -43,6 +50,7 @@ beforeEach(() => {
     if (u.host === 'script.google.com') {
       const d = JSON.parse(op.body);
       llamadas.push({ a: 'google', d });
+      if (d.accion === 'descarga') return new Response(JSON.stringify({ ok: true, b64: Buffer.from('%PDF-libro').toString('base64'), regalos: 'https://drive.google.com/regalos' }), { status: 200 });
       return new Response(JSON.stringify(respuestaGoogle), { status: 200 });
     }
     if (u.host === 'graph.facebook.com') {
@@ -149,7 +157,7 @@ test('confirmación: si Google falla responde 500 para que Flow reintente', asyn
 test('retorno: pagado → gracias, pendiente → pendiente, rechazado → fallido', async () => {
   let r = await retorno(post('/api/flow-retorno', 'token=TOK123', 'application/x-www-form-urlencoded'));
   assert.equal(r.status, 303);
-  assert.equal(r.headers.get('location'), '/gracias.html?o=LQNQ-1&v=5990');
+  assert.equal(r.headers.get('location'), '/gracias.html?o=LQNQ-1&v=5990&t=TOK123');
   estadoFlow.status = 1;
   r = await retorno(post('/api/flow-retorno', 'token=TOK123', 'application/x-www-form-urlencoded'));
   assert.equal(r.headers.get('location'), '/pago-pendiente.html?o=LQNQ-1');
@@ -171,4 +179,34 @@ test('guía gratis: robots (campo trampa) se ignoran', async () => {
   const r = await guia(post('/api/guia-gratis', JSON.stringify({ nombre: 'x', email: 'x@x.com', sitio: 'spam' })));
   assert.equal(r.status, 200);
   assert.equal(llamadas.length, 0);
+});
+
+const get = (ruta) => new Request('https://ejemplo.netlify.app' + ruta);
+
+test('descarga: pagado entrega el PDF y guarda copia; la segunda vez no llama a Google', async () => {
+  archivos.clear();
+  estadoFlow.paymentData = { media: 'Webpay', date: new Date().toISOString() };
+  let r = await descarga(get('/api/descarga?t=TOK123&q=libro'));
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('content-type'), 'application/pdf');
+  assert.equal(Buffer.from(await r.arrayBuffer()).toString(), '%PDF-libro');
+  assert.ok(archivos.get('libro').data instanceof ArrayBuffer);
+  assert.equal(llamadas.filter((l) => l.a === 'google').length, 1);
+  r = await descarga(get('/api/descarga?t=TOK123&q=regalos'));
+  assert.equal(r.status, 303);
+  assert.equal(r.headers.get('location'), 'https://drive.google.com/regalos');
+  assert.equal(llamadas.filter((l) => l.a === 'google').length, 1, 'usa la copia guardada');
+});
+
+test('descarga: sin pagar, sin código o vencido no entrega nada', async () => {
+  let r = await descarga(get('/api/descarga?q=libro'));
+  assert.equal(r.status, 400);
+  estadoFlow.status = 1;
+  r = await descarga(get('/api/descarga?t=TOK123&q=libro'));
+  assert.equal(r.status, 403);
+  estadoFlow.status = 2;
+  estadoFlow.paymentData = { date: '2026-01-01 10:00:00' };
+  r = await descarga(get('/api/descarga?t=TOK123&q=libro'));
+  assert.equal(r.status, 410);
+  assert.equal(llamadas.filter((l) => l.a === 'google').length, 0);
 });

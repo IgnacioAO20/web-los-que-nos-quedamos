@@ -123,6 +123,14 @@
         try { localStorage.setItem(clave, '1'); } catch (_) {}
       }
       const n = document.getElementById('nOrden'); if (n && orden) n.textContent = orden;
+      const t = q.get('t');
+      const caja = document.getElementById('descargas');
+      if (t && caja) {
+        const base = '/api/descarga?t=' + encodeURIComponent(t);
+        document.getElementById('btnLibro').href = base + '&q=libro';
+        document.getElementById('btnRegalos').href = base + '&q=regalos';
+        caja.hidden = false;
+      }
     }
   });
 })();

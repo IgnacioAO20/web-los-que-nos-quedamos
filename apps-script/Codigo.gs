@@ -28,6 +28,12 @@ function doPost(e) {
   try { datos = JSON.parse(e.postData.contents); } catch (err) { return responder({ ok: false, error: 'json' }); }
   if (!datos || datos.secreto !== CONFIG.SECRETO) return responder({ ok: false, error: 'clave incorrecta' });
 
+  // Descarga desde la página de gracias (no escribe en la planilla, no necesita candado)
+  if (datos.accion === 'descarga') {
+    const pdf = DriveApp.getFileById(CONFIG.ID_PDF_LIBRO).getBlob().getBytes();
+    return responder({ ok: true, b64: Utilities.base64Encode(pdf), regalos: CONFIG.ENLACE_REGALOS });
+  }
+
   const candado = LockService.getScriptLock();
   candado.waitLock(20000);
   try {

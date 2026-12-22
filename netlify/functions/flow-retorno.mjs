@@ -10,7 +10,7 @@ export default async (req) => {
     const estado = await estadoPago(token);
     const s = Number(estado.status);
     const orden = encodeURIComponent(estado.commerceOrder || '');
-    if (s === ESTADO.PAGADO) return redirigir(`/gracias.html?o=${orden}&v=${PRODUCTO.precio}`);
+    if (s === ESTADO.PAGADO) return redirigir(`/gracias.html?o=${orden}&v=${PRODUCTO.precio}&t=${encodeURIComponent(token)}`);
     if (s === ESTADO.PENDIENTE) return redirigir(`/pago-pendiente.html?o=${orden}`);
     return redirigir('/pago-fallido.html');
   } catch (e) {
