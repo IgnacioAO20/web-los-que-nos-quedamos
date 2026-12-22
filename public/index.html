@@ -423,7 +423,7 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
     <div class="steps">
       <div><div class="n">1.</div><b>Toca el botón</b>Escribe tu nombre y tu correo.</div>
       <div><div class="n">2.</div><b>Paga $5.990</b>Con tarjeta (Webpay), transferencia o MACH. El pago es seguro.</div>
-      <div><div class="n">3.</div><b>Ábrelo al instante</b>Al terminar de pagar tocas "Abrir mi libro". También te llega a tu correo.</div>
+      <div><div class="n">3.</div><b>Recíbelo al instante</b>Te llega a tu correo con los 5 regalos. Lo abres en tu celular y empiezas a leer.</div>
     </div>
     <p class="ayuda">¿Tienes dudas o algo no te funciona? Escríbenos a <a href="mailto:losquenosquedamoscontacto@gmail.com">losquenosquedamoscontacto@gmail.com</a></p>
   </div>
@@ -498,7 +498,7 @@ const parts=[
 document.getElementById('chapters').innerHTML=parts.map(([p,cs],i)=>`<div class="part">Parte ${i+1}: ${p}</div><ol>${cs.map(([n,t,d])=>`<li><span>${n}</span><div><b>${t}</b><em>${d}</em></div></li>`).join('')}</ol>`).join('');
 const faq=[
  ["¿Es un libro de papel?","No. Es un libro digital en PDF. Te llega a tu correo y lo lees en el celular, la tablet o el computador. No se envía nada a tu casa, así que no necesitas darnos tu dirección."],
- ["¿Cómo lo recibo?","Al instante. Apenas pagas aparece el botón \"Abrir mi libro\". También te llega un correo con el libro y los 5 regalos. Si no lo ves en unos minutos, revisa las carpetas de spam o promociones."],
+ ["¿Cómo lo recibo?","Al instante. Apenas pagas te llega un correo con el libro y un botón para ver los 5 regalos. Si no lo ves en unos minutos, revisa las carpetas de spam o promociones."],
  ["¿Cómo pago?","Con tarjeta de débito o crédito (Webpay), transferencia desde tu banco o la app MACH. El pago lo procesa Flow, una plataforma chilena de pagos. Nosotros nunca vemos los datos de tu tarjeta."],
  ["¿Y si pagué y no me llegó?","Revisa primero las carpetas de spam o promociones de tu correo. Si no está, escríbenos a losquenosquedamoscontacto@gmail.com con tu nombre y te lo enviamos."],
  ["Vivo fuera de Chile, ¿puedo comprarlo?","Por ahora el pago funciona con medios de pago de Chile. Si vives en otro país, escríbenos a losquenosquedamoscontacto@gmail.com y te avisamos apenas abramos otros países."],
