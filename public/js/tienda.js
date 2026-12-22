@@ -2,6 +2,8 @@
 (() => {
   // Cuando tengas tu píxel de Meta, pega aquí su número (solo números). Vacío = sin píxel.
   const PIXEL_ID = '2106959336941518';
+  // ID del proyecto de Microsoft Clarity (graba cómo se usa la página). Vacío = apagado.
+  const CLARITY_ID = '';
   const PRECIO = 5990;
 
   // ---------- Píxel de Meta ----------
@@ -10,7 +12,12 @@
     fbq('init', PIXEL_ID);
     fbq('track', 'PageView');
   }
-  const evento = (nombre, datos, id) => { if (window.fbq) fbq('track', nombre, datos || {}, id ? { eventID: id } : undefined); };
+  // ---------- Microsoft Clarity ----------
+  // Solo en la portada: la dirección de la página de gracias lleva el código para descargar el libro.
+  if (CLARITY_ID && document.getElementById('pagar')) {
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',CLARITY_ID);
+  }
+  const evento = (nombre, datos, id) => { if (window.clarity) clarity('event', nombre); if (window.fbq) fbq('track', nombre, datos || {}, id ? { eventID: id } : undefined); };
   const cookie = (n) => (document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || '';
   const fbc = () => {
     const c = cookie('_fbc'); if (c) return decodeURIComponent(c);

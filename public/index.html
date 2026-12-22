@@ -277,6 +277,34 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
 .vplay span:first-child::after{content:"";border-left:30px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
 .vplay span:last-child{background:rgba(0,0,0,.55);padding:6px 14px;border-radius:20px;font-size:17px}
 .vid .cta{display:flex;justify-content:center}
+
+/* ---- Versión simple: letra más grande y menos pasos ---- */
+.sticky.oculto{visibility:hidden}
+.caps{margin:40px 0 0;border-top:1px dashed rgba(98,89,80,.4);border-bottom:1px dashed rgba(98,89,80,.4);padding:16px 0}
+.caps summary{cursor:pointer;font-family:Lora,serif;font-weight:600;font-size:22px;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.caps summary::-webkit-details-marker{display:none}
+.caps summary::after{content:"+";font-family:Caveat,cursive;font-size:36px;color:var(--terra);line-height:.8}
+.caps[open] summary::after{content:"–"}
+.receipt .r span:last-child{flex:none}
+.ayuda{margin:34px 0 0;font-size:19px;overflow-wrap:anywhere}
+.ayuda a{color:#9C4F33;font-weight:700}
+@media(max-width:780px){
+ body{font-size:20px}
+ .hero-img img{height:205px;object-fit:cover;object-position:60% 62%}
+ .hero-t{margin-top:-34px}
+ .hero h1{font-size:34px}
+ .hero .lead{font-size:20px;color:var(--ink);margin-bottom:10px}
+ .hero .pricetag{flex-direction:row;align-items:center;gap:10px;margin:0;flex-wrap:nowrap}
+ .hero .pricetag .save{white-space:nowrap}
+ .hero .pricetag b{font-size:46px}
+ .hero .pricetag .strike{font-size:20px}
+ .hero .lead{line-height:1.4}
+ .hero .cta{margin-top:14px}
+ .hero .cta .sub{font-size:18px;color:var(--ink);flex-direction:column}
+ .ben li,.steps>div,.receipt{font-size:19px}
+ .cta .sub{font-size:18px}
+ .faq summary{min-height:44px;align-items:center}
+}
 </style>
 </head>
 <body>
@@ -291,11 +319,10 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
     <figure class="hero-img"><img src="img/hero.jpg" alt="Ilustración en acuarela: de noche, una mujer cansada se sienta sola en la cocina mientras su madre duerme en la pieza del fondo" width="800" height="1000"></figure>
     <div class="hero-t">
       <h1>Cuidas a tu mamá o a tu papá. <span class="hand">¿Y quién te cuida a ti?</span></h1>
-      <p class="lead">Un libro digital, corto y cálido para la hija o el hijo que cuida a sus padres y siente que lo hace sola.</p>
-      <p class="fmt">📱 Libro digital en PDF · Lo lees en tu celular · No es un libro de papel</p>
-      <div class="pricetag"><span class="strike">$14.990</span><div class="pbig"><b>$5.990</b><span class="cur">pesos chilenos · pago único</span></div><span class="save">Ahorras $9.000 (60% menos)</span></div>
-      <div class="cta"><a class="btn big" data-buy href="#pagar">Quiero el libro ahora</a>
-      <div class="sub"><span>Libro digital (PDF) + 5 regalos gratis</span><span>Te llega al instante a tu correo</span></div></div>
+      <p class="lead">Un libro para la hija o el hijo que cuida, y siente que lo hace sola.</p>
+      <div class="pricetag"><span class="strike">$14.990</span><div class="pbig"><b>$5.990</b></div><span class="save">Ahorras $9.000</span></div>
+      <div class="cta"><a class="btn big" id="heroBtn" data-buy href="#pagar">Quiero el libro</a>
+      <div class="sub"><span>Lo lees en tu celular (no es de papel)</span><span>Con 5 regalos gratis</span><span>Un solo pago</span></div></div>
     </div>
   </div>
 </section>
@@ -311,25 +338,6 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
   </div>
 </section>
 <script>(function(){var v=document.getElementById('vMarta'),b=document.querySelector('.vplay');if(!v||!b)return;v.removeAttribute('controls');b.addEventListener('click',function(){b.style.display='none';v.setAttribute('controls','');v.muted=false;v.play();try{if(window.fbq)fbq('trackCustom','VideoPlay')}catch(e){}});})();</script>
-
-<section class="list ruled">
-  <div class="wrap">
-    <div class="date">martes, un día cualquiera</div>
-    <h2>Tu lista de hoy</h2>
-    <ul class="todo">
-      <li class="head"><span>Hora</span><span>Qué hay que hacer</span><span>¿Quién?</span></li>
-      <li><span class="h">7:00</span><span class="x">Medicamentos de la mañana</span><span class="who">Yo</span></li>
-      <li><span class="h">9:30</span><span class="x">Pedir hora al médico (otra vez)</span><span class="who">Yo</span></li>
-      <li><span class="h">12:00</span><span class="x">Almuerzo, baño, cambiar sábanas</span><span class="who">Yo</span></li>
-      <li><span class="h">15:00</span><span class="x">Farmacia y trámites</span><span class="who">Yo</span></li>
-      <li><span class="h">18:00</span><span class="x">Contarles a mis hermanos cómo está</span><span class="who">Yo</span></li>
-      <li><span class="h">21:00</span><span class="x">Escuchar que "deberías hacerlo distinto"</span><span class="who">Yo</span></li>
-      <li class="last"><span class="h">23:40</span><span class="x">¿Y quién me cuida a mí?</span><span class="who">…</span></li>
-    </ul>
-    <p class="after-list">Si esta lista se parece a tu día, este libro es para ti.</p>
-    <div class="cta"><a class="btn big" data-buy href="#pagar">Sí, lo quiero por $5.990</a></div>
-  </div>
-</section>
 
 <section class="hook ruled">
   <div class="wrap grid">
@@ -348,43 +356,20 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
     <div>
       <span class="hand kicker">¿Tienes hermanos?</span>
       <h2>Todos preguntan. <span class="hand">Pero la que se queda eres tú.</span></h2>
-      <p class="lead">"Avísame cualquier cosa", "este fin de semana no puedo", "¿por qué no la llevaste al otro médico?". Y tú, a las 23:41, respondes "estoy bien". El libro dedica cuatro capítulos a esto: cómo pedir ayuda concreta, poner límites a los que opinan y no ayudan, y qué hacer cuando el que nunca viene es el favorito.</p>
+      <p class="lead">El libro te enseña a pedir ayuda concreta, a poner límites y a dejar de cargar con todo.</p>
       <a class="btn big" data-buy href="#pagar">Quiero el libro · $5.990</a>
-    </div>
-  </div>
-</section>
-
-<section class="scene">
-  <img class="scene-m" src="img/ilus-hija-madre-movil.jpg" alt="Ilustración en acuarela: una hija peina con cariño a su madre anciana en la cocina" loading="lazy">
-  <div class="wrap">
-    <div class="scene-t">
-      <h2>Somos miles los que nos quedamos.</h2>
-      <p>Los que estamos todos los días. Los que nadie ve. Este libro está escrito para nosotros.</p>
-    </div>
-  </div>
-</section>
-
-<section class="ruled">
-  <div class="wrap stat">
-    <div class="circled">86%</div>
-    <div>
-      <p>de las personas cuidadoras registradas en Chile son mujeres, con una edad promedio de 52 años. No eres la única.</p>
-      <div class="src">Fuente: Subsecretaría de Evaluación Social, febrero 2025.</div>
     </div>
   </div>
 </section>
 
 <section class="benefits">
   <div class="wrap">
-    <h2>Lo que vas a <span class="scribble">lograr</span></h2>
+    <h2>¿En qué te <span class="scribble">ayuda</span>?</h2>
     <ul class="ben">
       <li><b>Dejar de cargar sola con todo.</b> Sabrás cómo repartir las tareas para que tus hermanos también se hagan cargo.</li>
       <li><b>Hablar con tus hermanos sin terminar peleando.</b> Con frases y mensajes listos para usar.</li>
       <li><b>Poner límites sin sentirte mala persona.</b> A los que opinan pero no ayudan.</li>
       <li><b>Soltar la culpa.</b> Entenderás por qué te pasa lo que sientes y que no es tu culpa.</li>
-      <li><b>Ordenar el dinero y los papeles</b> de tu mamá o tu papá antes de que haya problemas.</li>
-      <li><b>Recuperar un poco de tiempo para ti,</b> sin abandonar a nadie.</li>
-      <li><b>Sentirte acompañada.</b> Leerás historias de personas que viven lo mismo que tú.</li>
     </ul>
   </div>
 </section>
@@ -393,56 +378,14 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
   <div class="stain" style="right:6%;top:40px"></div>
   <div class="wrap">
     <h2>Mira por <span class="scribble">dentro</span></h2>
-    <p>63 páginas con letra grande e ilustraciones. Todo se hace en un cuaderno o en el celular, sin imprimir nada.</p>
+    <p>63 páginas con letra grande y dibujos. No necesitas imprimir nada.</p>
     <div class="pages">
       <figure class="tape"><img src="img/pag-capitulo.jpg" alt="Página de inicio del capítulo 1" loading="lazy"><figcaption>cada capítulo empieza con una historia</figcaption></figure>
       <figure class="tape"><img src="img/pag-ejercicio.jpg" alt="Página con un ejercicio y un ejemplo lleno" loading="lazy"><figcaption>ejercicios con un ejemplo ya lleno</figcaption></figure>
       <figure class="tape"><img src="img/pag-plan.jpg" alt="Página del plan de 30 días" loading="lazy"><figcaption>un plan de 30 días para empezar</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<section class="toc ruled">
-  <div class="wrap narrow">
-    <h2>Lo que vas a encontrar</h2>
-    <p>9 capítulos cortos, de unos 15 minutos cada uno. Puedes leerlos en el orden que necesites.</p>
-    <div id="chapters"></div>
-    <div class="cta"><a class="btn big" data-buy href="#pagar">Quiero leerlo hoy</a></div>
-  </div>
-</section>
-
-<section class="gifts">
-  <div class="wrap grid">
-    <div class="postit">
-      <h3>Y además, te llevas 5 regalos <u>gratis</u>:</h3>
-      <ol class="gl">
-        <li><span>Mensajes listos para pedir ayuda a tus hermanos por WhatsApp</span><s>$1.500</s></li>
-        <li><span>El plan de la reunión familiar en una imagen</span><s>$1.000</s></li>
-        <li><span>Tarjetas con frases para poner límites</span><s>$1.500</s></li>
-        <li><span>La lista de papeles importantes de tu mamá o tu papá</span><s>$1.000</s></li>
-        <li><span>30 mensajes de ánimo, uno para cada día</span><s>$2.000</s></li>
-      </ol>
-      <p class="free-tot">Valor de los regalos: <s>$7.000</s> <b>Hoy: GRATIS</b></p>
-    </div>
-    <div class="phones">
-      <img src="img/regalo-whatsapp.jpg" alt="Ejemplo de mensaje para WhatsApp" loading="lazy">
-      <img src="img/regalo-limites.jpg" alt="Ejemplo de tarjeta de límites" loading="lazy">
-      <img src="img/regalo-animo.jpg" alt="Ejemplo de mensaje de ánimo" loading="lazy">
-    </div>
-    <div class="cta" style="grid-column:1/-1;text-align:center"><a class="btn big" data-buy href="#pagar">Quiero el libro + 5 regalos gratis</a></div>
-  </div>
-</section>
-
-<section class="ruled">
-  <div class="wrap who2">
-    <div>
-      <h3>Es para ti si…</h3>
-      <p>Cuidas a uno o a los dos padres, sientes que lo haces sola o solo, y quieres ordenar a tu familia y cuidarte sin culpa.</p>
-    </div>
-    <div class="no">
-      <h3>No es…</h3>
-      <p>Un libro médico ni legal. No reemplaza a un médico, un psicólogo ni un abogado. Te acompaña y te da ideas claras para el día a día.</p>
-    </div>
+    <details class="caps toc"><summary>Ver los 9 capítulos</summary><div id="chapters"></div></details>
+    <div class="cta"><a class="btn big" data-buy href="#pagar">Quiero el libro · $5.990</a></div>
   </div>
 </section>
 
@@ -465,7 +408,7 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
         <div class="saved">Ahorras $9.000 (60% menos)</div>
       </div>
       <a class="btn big" data-buy href="#pagar"><span class="bt">Comprar ahora<small>Pago único de $5.990 pesos chilenos</small></span></a>
-      <div class="cta" style="margin-top:0"><div class="sub"><span>Tarjeta, transferencia o MACH</span><span>Te llega al instante a tu correo</span><span>Se lee en el celular</span><span>Es digital: no hay envío a domicilio</span></div></div>
+      <div class="cta" style="margin-top:0"><div class="sub"><span>Tarjeta, transferencia o MACH</span><span>Lo recibes al instante</span><span>Es digital: no llega nada a tu casa</span></div></div>
     </div>
   </div>
 </section>
@@ -474,10 +417,11 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
   <div class="wrap">
     <h2>Así de fácil</h2>
     <div class="steps">
-      <div><div class="n">1.</div><b>Toca el botón</b>Escribe tu nombre y tu correo. Ahí te va a llegar el libro.</div>
-      <div><div class="n">2.</div><b>Paga $5.990</b>Con tarjeta de débito o crédito (Webpay), transferencia desde tu banco o MACH. El pago es seguro, con Flow.</div>
-      <div><div class="n">3.</div><b>Recíbelo al instante</b>Te llega a tu correo el libro y los 5 regalos. Lo abres en tu celular y empiezas a leer.</div>
+      <div><div class="n">1.</div><b>Toca el botón</b>Escribe tu nombre y tu correo.</div>
+      <div><div class="n">2.</div><b>Paga $5.990</b>Con tarjeta (Webpay), transferencia o MACH. El pago es seguro.</div>
+      <div><div class="n">3.</div><b>Ábrelo al instante</b>Al terminar de pagar tocas "Abrir mi libro". También te llega a tu correo.</div>
     </div>
+    <p class="ayuda">¿Tienes dudas o algo no te funciona? Escríbenos a <a href="mailto:losquenosquedamoscontacto@gmail.com">losquenosquedamoscontacto@gmail.com</a></p>
   </div>
 </section>
 
@@ -487,7 +431,7 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
       <span class="hand">¿Aún no te decides?</span>
       <h2>Empieza con la guía gratis</h2>
       <p><b>"7 señales de que estás agotada de cuidar"</b>, con qué hacer con cada una. Se lee en 10 minutos.</p>
-      <form class="guia-form" id="guiaForm" novalidate>
+      <form class="guia-form" id="guiaForm" data-clarity-mask="true" novalidate>
         <label>Tu nombre<input name="nombre" autocomplete="given-name" required maxlength="60"></label>
         <label>Tu correo<input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120"></label>
         <input name="sitio" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -512,14 +456,15 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
     <div class="sign">Ya no estás sola.</div>
     <p><b>Los que nos quedamos</b>. Escrito para y desde la experiencia de quienes cuidan.</p>
     <p>Instagram, TikTok y Facebook: @losquenosquedamos.cuidar · Dudas: <a href="mailto:losquenosquedamoscontacto@gmail.com">losquenosquedamoscontacto@gmail.com</a></p>
+    <p>Para mejorar esta página usamos herramientas de Meta y Microsoft Clarity, que registran cómo se usa (qué se toca y hasta dónde se baja). Lo que escribes en los formularios no se graba.</p>
     <p>Si sientes que ya no puedes más, busca ayuda hoy. En Chile, la línea de prevención del suicidio es *4141.</p>
   </div>
 </footer>
 
-<div class="sticky"><a class="btn" data-buy href="#pagar"><span class="strike" style="color:#f3d9cb;font-weight:400;font-size:18px">$14.990</span> Quiero el libro · $5.990</a></div>
+<div class="sticky" id="fijo"><a class="btn" data-buy href="#pagar"><span class="strike" style="color:#f3d9cb;font-weight:400;font-size:18px">$14.990</span> Quiero el libro · $5.990</a></div>
 
 <dialog class="pagar" id="pagar" aria-labelledby="pagarTit">
-  <form class="in" id="pagarForm" novalidate>
+  <form class="in" id="pagarForm" data-clarity-mask="true" novalidate>
     <button type="button" class="x" data-cerrar aria-label="Cerrar">×</button>
     <div class="res"><img src="img/portada.jpg" alt="" width="62" height="88"><div><b>Libro "Los que nos quedamos" + 5 regalos</b><span>Pago único de $5.990 pesos chilenos</span></div></div>
     <h2 id="pagarTit">Ya casi es tuyo</h2>
@@ -537,6 +482,8 @@ button.btn{font-family:inherit;border:0;cursor:pointer}
 document.documentElement.classList.add('js');
 const ph=document.querySelector('.phone');
 if('IntersectionObserver' in window){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ph.classList.add('play');o.disconnect()}},{threshold:.35}).observe(ph)}else ph.classList.add('play');
+const fijo=document.getElementById('fijo'),hb=document.getElementById('heroBtn');
+if('IntersectionObserver' in window)new IntersectionObserver(e=>fijo.classList.toggle('oculto',e[0].isIntersecting)).observe(hb);
 const parts=[
  ["lo que nadie ve",[["1","El hijo que se quedó","Por qué todo cayó en ti y por qué tus hermanos se alejan."],["2","El cuidador invisible","Anota todo lo que haces y deja de restarle importancia."]]],
  ["la familia",[["3","Cuando el hijo que nunca viene es el favorito","Cómo no tomarlo como un juicio sobre ti."],["4","Los que opinan pero no ayudan","Frases para poner límites con cariño."],["5","La conversación con los hermanos","Un paso a paso para pedir ayuda concreta."],["6","Dinero, herencia y papeles","Qué ordenar y cuándo consultar a un abogado."]]],
@@ -545,15 +492,12 @@ const parts=[
 document.getElementById('chapters').innerHTML=parts.map(([p,cs],i)=>`<div class="part">Parte ${i+1}: ${p}</div><ol>${cs.map(([n,t,d])=>`<li><span>${n}</span><div><b>${t}</b><em>${d}</em></div></li>`).join('')}</ol>`).join('');
 const faq=[
  ["¿Es un libro de papel?","No. Es un libro digital en PDF. Te llega a tu correo y lo lees en el celular, la tablet o el computador. No se envía nada a tu casa, así que no necesitas darnos tu dirección."],
- ["¿Cómo lo recibo?","Por correo, al instante. Apenas pagas te llega un correo con el libro en PDF y un botón para ver los 5 regalos. Si no lo ves en unos minutos, revisa las carpetas de spam o promociones."],
- ["¿Por qué cuesta $5.990 si vale $14.990?","Es nuestro precio de lanzamiento. Queremos que llegue a muchas personas que cuidan, por eso hoy el libro con los 5 regalos cuesta $5.990."],
+ ["¿Cómo lo recibo?","Al instante. Apenas pagas aparece el botón \"Abrir mi libro\". También te llega un correo con el libro y los 5 regalos. Si no lo ves en unos minutos, revisa las carpetas de spam o promociones."],
  ["¿Cómo pago?","Con tarjeta de débito o crédito (Webpay), transferencia desde tu banco o la app MACH. El pago lo procesa Flow, una plataforma chilena de pagos. Nosotros nunca vemos los datos de tu tarjeta."],
  ["¿Y si pagué y no me llegó?","Revisa primero las carpetas de spam o promociones de tu correo. Si no está, escríbenos a losquenosquedamoscontacto@gmail.com con tu nombre y te lo enviamos."],
- ["¿Puedo leerlo en el celular?","Sí. Está hecho con letra grande y capítulos cortos para leerlo en el teléfono. No necesitas imprimir nada."],
  ["Vivo fuera de Chile, ¿puedo comprarlo?","Por ahora el pago funciona con medios de pago de Chile. Si vives en otro país, escríbenos a losquenosquedamoscontacto@gmail.com y te avisamos apenas abramos otros países."],
  ["¿Me sirve si soy hija única o hijo único?","Sí. Hay capítulos sobre el cansancio, la soledad, la culpa y el duelo que sirven aunque no tengas hermanos."],
- ["¿Reemplaza la ayuda profesional?","No. Es compañía y guía práctica. Al final incluye teléfonos de ayuda de Chile, México, Colombia, Argentina y Perú."],
- ["¿Habla de Alzheimer o demencia?","Se centra en quien cuida, no en la enfermedad. Sirve cualquiera sea la condición de tu mamá o tu papá."]
+ ["¿Reemplaza la ayuda profesional?","No. Es compañía y guía práctica. Al final incluye teléfonos de ayuda de Chile, México, Colombia, Argentina y Perú."]
 ];
 document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 }
