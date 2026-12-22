@@ -3,7 +3,7 @@
   // Cuando tengas tu píxel de Meta, pega aquí su número (solo números). Vacío = sin píxel.
   const PIXEL_ID = '2106959336941518';
   // ID del proyecto de Microsoft Clarity (graba cómo se usa la página). Vacío = apagado.
-  const CLARITY_ID = '';
+  const CLARITY_ID = 'zx678o5vcn';
   const PRECIO = 5990;
 
   // ---------- Píxel de Meta ----------
