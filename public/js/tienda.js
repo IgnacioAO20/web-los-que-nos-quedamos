@@ -14,7 +14,7 @@
   }
   // ---------- Microsoft Clarity ----------
   // Solo en la portada: la dirección de la página de gracias lleva el código para descargar el libro.
-  if (CLARITY_ID && document.getElementById('pagar')) {
+  if (CLARITY_ID && document.getElementById('pagarForm')) {
     (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',CLARITY_ID);
   }
   const evento = (nombre, datos, id) => { if (window.clarity) clarity('event', nombre); if (window.fbq) fbq('track', nombre, datos || {}, id ? { eventID: id } : undefined); };
@@ -45,24 +45,30 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    // ---------- Ventana de compra ----------
-    const dlg = document.getElementById('pagar');
-    if (dlg) {
-      const form = document.getElementById('pagarForm');
+    // ---------- Compra: recuadro en la página (o ventana, en versiones antiguas) ----------
+    const form = document.getElementById('pagarForm');
+    if (form) {
+      const dlg = document.getElementById('pagar');
       const btn = form.querySelector('button[type=submit]');
       const err = form.querySelector('.err');
       const sug = form.querySelector('.sug');
+      let vio = false;
+      const interes = () => { if (vio) return; vio = true; evento('ViewContent', { content_name: 'Los que nos quedamos', value: PRECIO, currency: 'CLP' }); };
       const abrir = (e) => {
         if (e) e.preventDefault();
         err.textContent = '';
-        if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
-        setTimeout(() => form.nombre.focus(), 50);
-        evento('ViewContent', { content_name: 'Los que nos quedamos', value: PRECIO, currency: 'CLP' });
+        if (dlg) { if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', ''); }
+        else (document.getElementById('oferta') || form).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => form.nombre.focus({ preventScroll: !dlg }), dlg ? 50 : 600);
+        interes();
       };
-      const cerrar = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); if (location.hash === '#pagar') history.replaceState(null, '', location.pathname + location.search); };
+      form.addEventListener('focusin', interes);
       document.querySelectorAll('[data-buy]').forEach((a) => a.addEventListener('click', abrir));
-      dlg.querySelector('[data-cerrar]').addEventListener('click', cerrar);
-      dlg.addEventListener('click', (e) => { if (e.target === dlg) cerrar(); });
+      if (dlg) {
+        const cerrar = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); if (location.hash === '#pagar') history.replaceState(null, '', location.pathname + location.search); };
+        dlg.querySelector('[data-cerrar]').addEventListener('click', cerrar);
+        dlg.addEventListener('click', (e) => { if (e.target === dlg) cerrar(); });
+      }
       if (location.hash === '#pagar') abrir();
 
       const revisar = () => {
