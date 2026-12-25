@@ -34,7 +34,7 @@ p{margin:0 0 1em}
 .badge{display:inline-block;margin:8px 0 10px;padding:6px 14px;border:1.5px solid rgba(255,255,255,.45);border-radius:30px;background:rgba(0,0,0,.18);font-weight:700;font-size:15.5px}
 .hero h1{font-size:clamp(29px,7.8vw,42px);color:#fff;margin-bottom:.35em}
 .hero h1 .hl{display:block}
-.hero .sub{font-size:18px;line-height:1.4;opacity:.95;max-width:30ch;margin:0 auto 6px}
+.hero .sub{font-size:18px;line-height:1.4;opacity:.95;max-width:34ch;margin:0 auto 6px}
 .mock{position:relative;height:218px;margin:12px auto 0;max-width:330px}
 .mock img{position:absolute;top:18px;width:112px;border-radius:4px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
 .mock .l{left:8px;transform:rotate(-9deg)}
@@ -99,6 +99,17 @@ p{margin:0 0 1em}
 .ben li{position:relative;padding-left:40px}
 .ben li::before{content:"✓";position:absolute;left:4px;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;font-size:17px;display:grid;place-items:center}
 .ben b{display:block;font-family:Lora,serif;font-size:20px;line-height:1.25}
+.caps{margin:22px 0 0;border-top:1px dashed #cdbba5;border-bottom:1px dashed #cdbba5;padding:8px 0}
+.caps summary{cursor:pointer;font-family:Lora,serif;font-weight:600;font-size:20px;min-height:48px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.caps summary::-webkit-details-marker{display:none}
+.caps summary::after{content:"+";font-size:30px;color:var(--terra);line-height:.8}
+.caps[open] summary::after{content:"–"}
+.caps .part{font-family:Caveat,cursive;font-weight:700;font-size:26px;color:var(--terra2);margin:14px 0 2px}
+.caps ol{list-style:none;padding:0;margin:0}
+.caps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;padding:8px 0;border-bottom:1px dotted #e0cfba;font-size:17px}
+.caps li span{font-family:Lora,serif;font-weight:700;color:var(--terra)}
+.caps li b{display:block;font-family:Lora,serif;font-size:18px;line-height:1.25}
+.caps li em{font-style:normal;color:var(--soft)}
 .para{background:var(--crema2);border-radius:18px;padding:20px 18px}
 .para ul{margin:0;padding-left:1.1em}
 .para li{margin-bottom:8px}
@@ -154,13 +165,13 @@ footer a{color:#fff}
     <div class="marca"><img src="img/logo-blanco.png" alt="" width="240" height="214">Los que nos quedamos</div>
     <div><span class="badge">Libro digital · 63 páginas + 5 regalos</span></div>
     <h1>Cuidas a tu mamá o a tu papá. <span class="hl">¿Y quién te cuida a ti?</span></h1>
-    <p class="sub">Un libro para la hija o el hijo que cuida, y siente que lo hace sin ayuda.</p>
+    <p class="sub">Un libro con <b>mensajes listos</b> para pedir ayuda a tus hermanos, <b>frases para poner límites</b> sin culpa y un <b>plan de 30 días</b> para dejar de cargar sola con todo.</p>
     <div class="mock" aria-hidden="true">
       <img class="l" src="img/pag-capitulo.jpg" alt="" width="642" height="909">
       <img class="c" src="img/portada.jpg" alt="" width="642" height="909">
       <img class="r" src="img/pag-plan.jpg" alt="" width="642" height="909">
     </div>
-    <div class="chips"><span>Para leer en tu celular</span><span>Letra grande</span><span>Llega al instante</span></div>
+    <div class="chips"><span>63 páginas</span><span>Para leer en tu celular</span><span>Llega al instante</span></div>
   </div>
 </section>
 
@@ -187,6 +198,20 @@ footer a{color:#fff}
       <p class="err" role="alert"></p>
       <p class="seg">🔒 Pagas en la página segura de Flow: tarjeta (Webpay), transferencia o MACH. No guardamos tu tarjeta.</p>
     </form>
+  </section>
+
+  <section class="sec">
+    <h2>Qué vas a encontrar en el libro</h2>
+    <ul class="ben">
+      <li><b>Por qué todo cayó en ti</b>Y por qué tus hermanos se alejan, para que dejes de pensar que es tu culpa.</li>
+      <li><b>Cómo pedir ayuda concreta a tus hermanos</b>Un paso a paso para la conversación, con mensajes listos para mandar por WhatsApp.</li>
+      <li><b>Qué hacer cuando el que nunca viene es el favorito</b>Para no tomarlo como un juicio sobre ti.</li>
+      <li><b>Frases para poner límites</b>A los que opinan pero no ayudan, sin pelear y sin sentirte mala persona.</li>
+      <li><b>Dinero, herencia y papeles</b>Qué conviene ordenar y cuándo consultar a un abogado.</li>
+      <li><b>Cómo cuidarte tú</b>Señales de agotamiento, cómo salir de la soledad y tener espacios propios sin culpa.</li>
+      <li><b>Un plan de 30 días</b>Una cosa pequeña al día, de menos de 15 minutos, para empezar.</li>
+    </ul>
+    <details class="caps"><summary>Ver los 9 capítulos</summary><div id="chapters"></div></details>
   </section>
 
   <section class="sec">
@@ -218,16 +243,6 @@ footer a{color:#fff}
       <button class="vplay" type="button" aria-label="Ver el video con sonido"><span></span><span>Toca para ver</span></button>
     </div>
     <a class="btn" data-buy href="#oferta">Lo quiero por $5.990</a>
-  </section>
-
-  <section class="sec">
-    <h2>Lo que te llevas</h2>
-    <ul class="ben">
-      <li><b>Dejar de cargar sola con todo</b>Cómo repartir las tareas para que tus hermanos también se hagan cargo.</li>
-      <li><b>Hablar con tus hermanos sin pelear</b>Con frases y mensajes listos para usar.</li>
-      <li><b>Poner límites sin sentirte mala persona</b>A los que opinan pero no ayudan.</li>
-      <li><b>Soltar la culpa</b>Entender lo que sientes y que no es tu culpa.</li>
-    </ul>
   </section>
 
   <section class="sec">
@@ -328,6 +343,12 @@ if(v&&b){v.removeAttribute('controls');b.addEventListener('click',()=>{b.style.d
 const fijo=document.getElementById('fijo'),vistos=new Set();
 if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vistos.add(e.target):vistos.delete(e.target));fijo.classList.toggle('oculto',vistos.size>0||scrollY<300)});
 document.querySelectorAll('.hero,#oferta,main .btn[data-buy],footer').forEach(x=>o.observe(x))}
+const parts=[
+ ["lo que nadie ve",[["1","El hijo que se quedó","Por qué todo cayó en ti y por qué tus hermanos se alejan."],["2","El cuidador invisible","Anota todo lo que haces y deja de restarle importancia."]]],
+ ["la familia",[["3","Cuando el hijo que nunca viene es el favorito","Cómo no tomarlo como un juicio sobre ti."],["4","Los que opinan pero no ayudan","Frases para poner límites con cariño."],["5","La conversación con los hermanos","Un paso a paso para pedir ayuda concreta."],["6","Dinero, herencia y papeles","Qué ordenar y cuándo consultar a un abogado."]]],
+ ["tú",[["7","Tu cuerpo y tu soledad","Señales de agotamiento y cómo salir del aislamiento."],["8","Cuidar con amor sin desaparecer","Espacios propios sin culpa."],["9","Cuando llegue el final","El duelo, el alivio y volver a vivir."]]]
+];
+document.getElementById('chapters').innerHTML=parts.map(([p,cs],i)=>`<div class="part">Parte ${i+1}: ${p}</div><ol>${cs.map(([n,t,d])=>`<li><span>${n}</span><div><b>${t}</b><em>${d}</em></div></li>`).join('')}</ol>`).join('');
 const faq=[
  ["¿Es un libro de papel?","No. Es un libro digital en PDF. Lo abres al instante en tu celular, y también te llega a tu correo. No se envía nada a tu casa."],
  ["¿Cómo lo recibo?","Apenas pagas, te aparece el botón \"Abrir mi libro\" y te llega un correo con el libro y los 5 regalos. Si no ves el correo, revisa spam o promociones."],
