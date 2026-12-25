@@ -77,11 +77,12 @@ p{margin:0 0 1em}
 .seg{text-align:center;font-size:15.5px;color:var(--soft);margin:12px 0 0}
 
 /* Secciones */
-.sec{padding:46px 0 0}
+.sec{padding:36px 0 0}
 .sec h2{font-size:clamp(28px,7.4vw,36px);text-align:center}
 .sec .intro{text-align:center;color:var(--soft);margin-top:-6px}
 .car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 16px;margin:0 -18px;-webkit-overflow-scrolling:touch}
-.car figure{flex:0 0 74%;scroll-snap-align:center;margin:0;background:#fff;padding:8px;border-radius:8px;box-shadow:0 6px 18px rgba(60,30,10,.15)}
+.car figure{flex:0 0 62%;scroll-snap-align:center;margin:0;background:#fff;padding:8px;border-radius:8px;box-shadow:0 6px 18px rgba(60,30,10,.15)}
+.car .reg img{aspect-ratio:642/909;object-fit:cover;object-position:top;border-radius:4px}
 .car figcaption{text-align:center;font-size:16px;color:var(--soft);padding-top:8px;line-height:1.3}
 .pista{text-align:center;font-size:15px;color:var(--soft);margin:0}
 .dolor{display:grid;gap:12px}
@@ -95,10 +96,10 @@ p{margin:0 0 1em}
 .vplay span:first-child{width:88px;height:88px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .vplay span:first-child::after{content:"";border-left:30px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
 .vplay span:last-child{background:rgba(0,0,0,.55);padding:6px 14px;border-radius:20px;font-size:16px}
-.ben{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ben{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .ben li{position:relative;padding-left:40px}
 .ben li::before{content:"✓";position:absolute;left:4px;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;font-size:17px;display:grid;place-items:center}
-.ben b{display:block;font-family:Lora,serif;font-size:20px;line-height:1.25}
+.ben b{font-family:Lora,serif;font-size:19px}
 .caps{margin:22px 0 0;border-top:1px dashed #cdbba5;border-bottom:1px dashed #cdbba5;padding:8px 0}
 .caps summary{cursor:pointer;font-family:Lora,serif;font-weight:600;font-size:20px;min-height:48px;display:flex;align-items:center;justify-content:space-between;list-style:none}
 .caps summary::-webkit-details-marker{display:none}
@@ -139,7 +140,7 @@ p{margin:0 0 1em}
 .guia{background:var(--crema2);border-radius:18px;padding:18px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center;font-size:18px}
 .guia img{border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.2)}
 .guiad{margin-top:10px}.guiad summary{cursor:pointer;color:var(--terra2);font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:underline}.msg{font-weight:700;font-size:17px;margin:10px 0 0}.msg.ok{color:var(--verde)}.msg.no{color:#a33b1c}
-.final{background:radial-gradient(120% 90% at 50% 0,var(--terra2) 0,var(--osc) 100%);color:#fff;text-align:center;border-radius:28px 28px 0 0;margin-top:50px;padding:36px 0 40px}
+.final{background:radial-gradient(120% 90% at 50% 0,var(--terra2) 0,var(--osc) 100%);color:#fff;text-align:center;border-radius:28px 28px 0 0;margin-top:40px;padding:28px 0 30px}
 .final h2{color:#fff;font-size:32px}
 .final .ya{font-family:Lora,serif;font-weight:700;font-size:50px;line-height:1;color:var(--miel);margin:4px 0 6px}
 .final .btn{background:var(--miel);color:#3a2a10;box-shadow:0 5px 0 #8a6416}
@@ -196,101 +197,35 @@ footer a{color:#fff}
       <p class="sug" hidden></p>
       <button class="btn latido" type="submit">Quiero el libro · $5.990</button>
       <p class="err" role="alert"></p>
-      <p class="seg">🔒 Pagas en la página segura de Flow: tarjeta (Webpay), transferencia o MACH. No guardamos tu tarjeta.</p>
+      <p class="seg">🔒 Pagas en la página segura de Flow (tarjeta, transferencia o MACH). Apenas pagas, te aparece el botón "Abrir mi libro" y también te llega al correo.</p>
     </form>
   </section>
 
   <section class="sec">
     <h2>Qué vas a encontrar en el libro</h2>
     <ul class="ben">
-      <li><b>Por qué todo cayó en ti</b>Y por qué tus hermanos se alejan, para que dejes de pensar que es tu culpa.</li>
-      <li><b>Cómo pedir ayuda concreta a tus hermanos</b>Un paso a paso para la conversación, con mensajes listos para mandar por WhatsApp.</li>
-      <li><b>Qué hacer cuando el que nunca viene es el favorito</b>Para no tomarlo como un juicio sobre ti.</li>
-      <li><b>Frases para poner límites</b>A los que opinan pero no ayudan, sin pelear y sin sentirte mala persona.</li>
-      <li><b>Dinero, herencia y papeles</b>Qué conviene ordenar y cuándo consultar a un abogado.</li>
-      <li><b>Cómo cuidarte tú</b>Señales de agotamiento, cómo salir de la soledad y tener espacios propios sin culpa.</li>
-      <li><b>Un plan de 30 días</b>Una cosa pequeña al día, de menos de 15 minutos, para empezar.</li>
+      <li><b>Mensajes listos</b> para pedir ayuda concreta a tus hermanos por WhatsApp.</li>
+      <li><b>Frases para poner límites</b> a los que opinan pero no ayudan, sin pelear.</li>
+      <li><b>Qué hacer cuando el favorito</b> es el hijo que nunca viene.</li>
+      <li><b>Dinero, herencia y papeles:</b> qué ordenar y cuándo ver a un abogado.</li>
+      <li><b>Cómo cuidarte tú</b> y soltar la culpa, aunque seas hija o hijo único.</li>
+      <li><b>Un plan de 30 días,</b> con una cosa pequeña al día.</li>
     </ul>
     <details class="caps"><summary>Ver los 9 capítulos</summary><div id="chapters"></div></details>
   </section>
 
   <section class="sec">
     <h2>Mira por dentro</h2>
+    <p class="intro">Páginas del libro y algunos de los regalos.</p>
     <div class="car">
       <figure><img src="img/pag-capitulo.jpg" alt="Página de inicio del capítulo 1" loading="lazy" width="642" height="909"><figcaption>Cada capítulo empieza con una historia</figcaption></figure>
       <figure><img src="img/pag-ejercicio.jpg" alt="Página con un ejercicio y un ejemplo lleno" loading="lazy" width="642" height="909"><figcaption>Ejercicios con un ejemplo ya lleno</figcaption></figure>
       <figure><img src="img/pag-plan.jpg" alt="Página del plan de 30 días" loading="lazy" width="642" height="909"><figcaption>Un plan de 30 días para empezar</figcaption></figure>
+      <figure class="reg"><img src="img/regalo-whatsapp.jpg" alt="Regalo: mensajes para WhatsApp" loading="lazy" width="540" height="960"><figcaption>Regalo: mensajes para WhatsApp</figcaption></figure>
+      <figure class="reg"><img src="img/regalo-limites.jpg" alt="Regalo: tarjetas de límites" loading="lazy" width="540" height="960"><figcaption>Regalo: tarjetas de límites</figcaption></figure>
+      <figure class="reg"><img src="img/regalo-animo.jpg" alt="Regalo: mensajes de ánimo" loading="lazy" width="540" height="960"><figcaption>Regalo: 30 mensajes de ánimo</figcaption></figure>
     </div>
     <p class="pista">Desliza para ver más páginas →</p>
-  </section>
-
-  <section class="sec">
-    <h2>¿Te pasa esto?</h2>
-    <div class="dolor">
-      <div><b>Todos preguntan, pero nadie viene</b><span>"Avísame si necesitas algo"… y nunca pueden.</span></div>
-      <div><b>El que viene una vez se lleva los aplausos</b><span>Y lo que tú haces todos los días nadie lo ve.</span></div>
-      <div><b>Te critican sin ayudar</b><span>"¿Por qué no la llevaste a otro médico?"</span></div>
-      <div><b>Nadie te pregunta cómo estás tú</b><span>Y respondes "estoy bien" aunque no puedas más.</span></div>
-    </div>
-    <p class="remate">Si te pasa alguna, este libro es para ti.</p>
-  </section>
-
-  <section class="sec" id="video">
-    <h2>Escucha a Marta</h2>
-    <p class="intro">Un mensaje de 35 segundos para ti, que te quedaste.</p>
-    <div class="vbox">
-      <video id="vMarta" src="video/marta.mp4" poster="video/marta-poster.jpg" preload="none" playsinline controls controlslist="nodownload"></video>
-      <button class="vplay" type="button" aria-label="Ver el video con sonido"><span></span><span>Toca para ver</span></button>
-    </div>
-    <a class="btn" data-buy href="#oferta">Lo quiero por $5.990</a>
-  </section>
-
-  <section class="sec">
-    <div class="para">
-      <h2>Es para ti si…</h2>
-      <ul>
-        <li>Cuidas a tu mamá o a tu papá casi sola o solo.</li>
-        <li>Tus hermanos opinan, pero no ayudan.</li>
-        <li>Sientes culpa cuando piensas en ti.</li>
-        <li>Eres hija o hijo único y estás cansada: también te sirve.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec">
-    <h2>🎁 Y te llevas de regalo</h2>
-    <p class="intro">5 regalos para usar desde el celular.</p>
-    <div class="phones">
-      <img src="img/regalo-whatsapp.jpg" alt="Regalo: mensajes para WhatsApp" loading="lazy" width="540" height="960">
-      <img src="img/regalo-limites.jpg" alt="Regalo: tarjetas de límites" loading="lazy" width="540" height="960">
-      <img src="img/regalo-animo.jpg" alt="Regalo: mensajes de ánimo" loading="lazy" width="540" height="960">
-    </div>
-  </section>
-
-  <section class="sec">
-    <h2>Todo lo que incluye tu compra</h2>
-    <div class="stack">
-      <div class="r"><span>Libro digital (PDF, 63 páginas)</span><span>$7.990</span></div>
-      <div class="r"><span>Mensajes para WhatsApp</span><span>$1.500</span></div>
-      <div class="r"><span>Plan de la reunión familiar</span><span>$1.000</span></div>
-      <div class="r"><span>Tarjetas de límites</span><span>$1.500</span></div>
-      <div class="r"><span>Lista de papeles importantes</span><span>$1.000</span></div>
-      <div class="r"><span>30 mensajes de ánimo</span><span>$2.000</span></div>
-      <div class="tot">Valor total: <s>$14.990</s></div>
-      <div class="hoy">HOY, PRECIO DE LANZAMIENTO</div>
-      <div class="ya">$5.990</div>
-      <p class="ahorro">Ahorras $9.000</p>
-      <a class="btn latido" data-buy href="#oferta">Quiero el libro</a>
-    </div>
-  </section>
-
-  <section class="sec">
-    <h2>Así de fácil, en 3 pasos</h2>
-    <div class="pasos">
-      <div><span><b>Escribe tu nombre y tu correo</b>Arriba, en el recuadro blanco.</span></div>
-      <div><span><b>Paga $5.990</b>Con tarjeta, transferencia o MACH, en la página segura de Flow.</span></div>
-      <div><span><b>Ábrelo al instante</b>Te aparece el botón "Abrir mi libro" y también te llega al correo.</span></div>
-    </div>
   </section>
 
   <section class="sec faq">
@@ -351,12 +286,10 @@ const parts=[
 document.getElementById('chapters').innerHTML=parts.map(([p,cs],i)=>`<div class="part">Parte ${i+1}: ${p}</div><ol>${cs.map(([n,t,d])=>`<li><span>${n}</span><div><b>${t}</b><em>${d}</em></div></li>`).join('')}</ol>`).join('');
 const faq=[
  ["¿Es un libro de papel?","No. Es un libro digital en PDF. Lo abres al instante en tu celular, y también te llega a tu correo. No se envía nada a tu casa."],
- ["¿Cómo lo recibo?","Apenas pagas, te aparece el botón \"Abrir mi libro\" y te llega un correo con el libro y los 5 regalos. Si no ves el correo, revisa spam o promociones."],
+ ["¿Cómo lo recibo? ¿Y si no me llega?","Apenas pagas, te aparece el botón \"Abrir mi libro\" y te llega un correo con el libro y los 5 regalos. Si no ves el correo, revisa spam o promociones, o escríbenos a losquenosquedamoscontacto@gmail.com."],
  ["¿Cómo pago?","Con tarjeta de débito o crédito (Webpay), transferencia o la app MACH. El pago lo procesa Flow, una plataforma chilena. Nosotros nunca vemos los datos de tu tarjeta."],
- ["¿Es un pago único?","Sí. Pagas una sola vez y el libro es tuyo para siempre. No es suscripción."],
- ["¿Me sirve si soy hija única o hijo único?","Sí. Hay capítulos sobre el cansancio, la soledad, la culpa y el duelo que sirven aunque no tengas hermanos."],
- ["¿Y si pagué y no me llegó?","Escríbenos a losquenosquedamoscontacto@gmail.com con tu nombre y te lo enviamos."],
- ["¿Reemplaza la ayuda profesional?","No. Es compañía y guía práctica. Al final incluye teléfonos de ayuda de Chile y otros países."]
+ ["¿Reemplaza la ayuda profesional?","No. Es compañía y guía práctica. Al final incluye teléfonos de ayuda de Chile y otros países."],
+ ["¿Es un pago único?","Sí. Pagas una sola vez y el libro es tuyo para siempre. No es suscripción."]
 ];
 document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 }
