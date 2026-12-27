@@ -15,7 +15,7 @@ export default async (req, context) => {
 
   const email = limpiarEmail(datos.email);
   const nombre = limpiarNombre(datos.nombre);
-  if (!nombre) return json({ ok: false, error: 'Escribe tu nombre' }, 400);
+  // El nombre es opcional: la web pide solo el correo (menos datos, más compras).
   if (!email) return json({ ok: false, error: 'Revisa tu correo: parece que está mal escrito' }, 400);
 
   const sitio = urlSitio(req);

@@ -59,7 +59,7 @@
         err.textContent = '';
         if (dlg) { if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', ''); }
         else (document.getElementById('oferta') || form).scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => form.nombre.focus({ preventScroll: !dlg }), dlg ? 50 : 600);
+        setTimeout(() => (form.nombre || form.email).focus({ preventScroll: !dlg }), dlg ? 50 : 600);
         interes();
       };
       form.addEventListener('focusin', interes);
@@ -82,9 +82,9 @@
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         err.textContent = '';
-        const nombre = form.nombre.value.trim();
+        const nombre = form.nombre ? form.nombre.value.trim() : '';
         const email = form.email.value.trim();
-        if (!nombre) { err.textContent = 'Escribe tu nombre.'; form.nombre.focus(); return; }
+        if (form.nombre && !nombre) { err.textContent = 'Escribe tu nombre.'; form.nombre.focus(); return; }
         if (!emailValido(email)) { err.textContent = 'Revisa tu correo: parece que está mal escrito.'; form.email.focus(); return; }
         btn.disabled = true; const original = btn.textContent; btn.textContent = 'Abriendo el pago…';
         evento('InitiateCheckout', { value: PRECIO, currency: 'CLP', num_items: 1 }, idEvento('ic'));

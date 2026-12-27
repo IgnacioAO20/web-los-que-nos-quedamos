@@ -105,6 +105,12 @@ test('crear pago: correo mal escrito se rechaza sin llamar a Flow', async () => 
   assert.equal(llamadas.length, 0);
 });
 
+test('crear pago: solo con el correo, sin nombre', async () => {
+  const r = await crearPago(post('/api/crear-pago', JSON.stringify({ email: 'rosa@gmail.com' })));
+  assert.equal(r.status, 200);
+  assert.ok((await r.json()).url);
+});
+
 test('crear pago: si Google falla igual se abre el pago', async () => {
   respuestaGoogle = { ok: false, error: 'x' };
   const r = await crearPago(post('/api/crear-pago', JSON.stringify({ nombre: 'Ana', email: 'ana@gmail.com' })));
