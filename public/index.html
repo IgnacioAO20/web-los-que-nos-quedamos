@@ -168,8 +168,25 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="marca"><img src="img/logo-blanco.png" alt="" width="240" height="214">Los que nos quedamos</div>
     <div><span class="badge">Libro digital · 63 páginas + 5 regalos</span></div>
-    <h1>Cuidas a tu mamá o a tu papá. <span class="hl">¿Y quién te cuida a ti?</span></h1>
-    <p class="sub">Un libro con <b>mensajes listos</b> para pedir ayuda a tus hermanos, <b>frases para poner límites</b> sin culpa y un <b>plan de 30 días</b> para dejar de cargar sola con todo.</p>
+    <h1 id="titulo">Cuidas a tu mamá o a tu papá. <span class="hl">¿Y quién te cuida a ti?</span></h1>
+    <p class="sub" id="bajada">Un libro con <b>mensajes listos</b> para pedir ayuda a tus hermanos, <b>frases para poner límites</b> sin culpa y un <b>plan de 30 días</b> para dejar de cargar sola con todo.</p>
+    <script>
+    // El título sigue la historia del anuncio que trajo a la persona (utm_content=A1-..., A2-..., etc.).
+    (function(){
+      var m=/^A([1-6])/i.exec(new URLSearchParams(location.search).get('utm_content')||'');
+      if(!m)return;
+      var T={
+        1:['Tú cuidas todos los días.','Él viene un domingo y se lleva los aplausos.','Un libro con <b>mensajes listos</b> para pedirle a tus hermanos ayuda concreta, <b>frases para poner límites</b> sin culpa y un <b>plan de 30 días</b> para dejar de cargar sola.'],
+        2:['"Avísame si necesitas algo."','Y nunca avisan.','Este libro trae <b>mensajes listos para WhatsApp</b> que les piden a tus hermanos <b>ayuda concreta</b>, y un paso a paso para la conversación que siempre postergas.'],
+        3:['Tú estás todos los días.','Pero tu mamá pregunta por el que nunca viene.','Un capítulo entero para <b>cuando el favorito es el hijo que no está</b>, y cómo no tomarlo como un juicio sobre ti. Más <b>mensajes listos</b> y un <b>plan de 30 días</b>.'],
+        4:['Todos preguntan cómo está tu mamá.','Nadie pregunta cómo estás tú.','Un libro para quien cuida: <b>señales de agotamiento</b>, cómo salir de la soledad y <b>30 mensajes de ánimo</b> para leer cuando ya no puedes más.'],
+        5:['Te sientas cinco minutos','y ya sientes culpa.','Cómo tener <b>espacios propios sin culpa</b>, <b>frases para poner límites</b> y un <b>plan de 30 días</b>, con una cosa pequeña al día.'],
+        6:['Nadie ayuda a cuidar.','Pero todos opinan de la casa.','<b>Dinero, herencia y papeles:</b> qué ordenar y cuándo ver a un abogado. Incluye una <b>lista de los papeles importantes</b> y mensajes listos para tus hermanos.']
+      }[m[1]];
+      document.getElementById('titulo').innerHTML=T[0]+' <span class="hl">'+T[1]+'</span>';
+      document.getElementById('bajada').innerHTML=T[2];
+    })();
+    </script>
     <div class="mock" aria-hidden="true">
       <img class="l" src="img/pag-capitulo.jpg" alt="" width="642" height="909">
       <img class="c" src="img/portada.jpg" alt="" width="642" height="909">
