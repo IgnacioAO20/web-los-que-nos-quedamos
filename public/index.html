@@ -28,20 +28,23 @@ p{margin:0 0 1em}
 .top{background:var(--osc);color:#fff;text-align:center;font-size:15px;padding:8px 10px;letter-spacing:.02em}
 
 /* Portada */
-.hero{background:radial-gradient(120% 80% at 50% 0,#A8583A 0,var(--terra2) 35%,var(--osc) 100%);color:#fff;text-align:center;padding:12px 0 62px;border-radius:0 0 34px 34px}
+.hero{background:radial-gradient(120% 80% at 50% 0,#A8583A 0,var(--terra2) 35%,var(--osc) 100%);color:#fff;text-align:center;padding:12px 0 60px;border-radius:0 0 34px 34px}
 .marca{display:inline-flex;align-items:center;gap:8px;font-family:Lora,serif;font-weight:700;font-size:19px}
 .marca img{width:26px;height:auto}
 .badge{display:inline-block;margin:8px 0 10px;padding:6px 14px;border:1.5px solid rgba(255,255,255,.45);border-radius:30px;background:rgba(0,0,0,.18);font-weight:700;font-size:15.5px}
 .hero h1{font-size:clamp(29px,7.8vw,42px);color:#fff;margin-bottom:.35em}
 .hero h1 .hl{display:block}
 .hero .sub{font-size:18px;line-height:1.4;opacity:.95;max-width:34ch;margin:0 auto 6px}
-.mock{position:relative;height:218px;margin:12px auto 0;max-width:330px}
-.mock img{position:absolute;top:18px;width:112px;border-radius:4px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.mock{position:relative;height:186px;margin:12px auto 0;max-width:330px}
+.mock img{position:absolute;top:16px;width:96px;border-radius:4px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
 .mock .l{left:8px;transform:rotate(-9deg)}
 .mock .r{right:8px;transform:rotate(9deg)}
-.mock .c{left:50%;top:0;width:140px;transform:translateX(-50%);z-index:1;border-radius:3px 8px 8px 3px;box-shadow:-5px 0 0 #d9c7b0 inset,0 18px 36px rgba(0,0,0,.45)}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
-.chips span{border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.16);border-radius:30px;padding:4px 11px;font-weight:700;font-size:14.5px}
+.mock .c{left:50%;top:0;width:120px;transform:translateX(-50%);z-index:1;border-radius:3px 8px 8px 3px;box-shadow:-5px 0 0 #d9c7b0 inset,0 18px 36px rgba(0,0,0,.45)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:12px;font-size:15.5px;font-weight:700}
+.chips span::before{content:"✓ ";color:var(--miel)}
+.hero .btn{flex-direction:column;background:var(--miel);color:#3a2a10;box-shadow:0 5px 0 #8a6416;margin-top:14px}
+.hero .btn small{display:block;font-size:15px;font-weight:400}
+.regs-t{font-weight:700;text-align:center;font-size:18px;margin:22px 0 0;padding-top:16px;border-top:2px dashed var(--linea)}
 
 /* Oferta con el formulario */
 .oferta{background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(94,44,27,.18);padding:22px 18px 20px;margin:-48px auto 0;position:relative;z-index:2;max-width:524px}
@@ -172,7 +175,8 @@ footer a{color:#fff}
       <img class="c" src="img/portada.jpg" alt="" width="642" height="909">
       <img class="r" src="img/pag-plan.jpg" alt="" width="642" height="909">
     </div>
-    <div class="chips"><span>63 páginas</span><span>Para leer en tu celular</span><span>Llega al instante</span></div>
+    <a class="btn latido" data-buy href="#oferta">Quiero el libro · $5.990<small>Incluye los 5 regalos</small></a>
+    <div class="chips"><span>Libro digital, no de papel</span><span>Pago único</span><span>Llega al instante a tu celular</span></div>
   </div>
 </section>
 
@@ -180,16 +184,7 @@ footer a{color:#fff}
   <section class="oferta" id="oferta">
     <div class="precios"><s>$14.990</s><b>$5.990</b><span class="dcto">-60%</span></div>
     <p class="vt">Valor total del libro y los regalos: $14.990</p>
-    <ul class="regs">
-      <li class="libro"><span class="ic">📖</span><span>Libro "Los que nos quedamos"</span><span class="v"><s>$7.990</s><span>incluido</span></span></li>
-      <li><span class="ic">🎁</span><span>Mensajes listos para WhatsApp</span><span class="v"><s>$1.500</s><span>GRATIS</span></span></li>
-      <li><span class="ic">🎁</span><span>Plan de la reunión familiar</span><span class="v"><s>$1.000</s><span>GRATIS</span></span></li>
-      <li><span class="ic">🎁</span><span>Tarjetas para poner límites</span><span class="v"><s>$1.500</s><span>GRATIS</span></span></li>
-      <li><span class="ic">🎁</span><span>Lista de papeles importantes</span><span class="v"><s>$1.000</s><span>GRATIS</span></span></li>
-      <li><span class="ic">🎁</span><span>30 mensajes de ánimo</span><span class="v"><s>$2.000</s><span>GRATIS</span></span></li>
-    </ul>
-    <p class="ahorro">Ahorras $9.000 (60% menos)</p>
-    <p class="nota">Pago único · lo recibes al instante en tu celular y en tu correo</p>
+    <p class="nota">Libro + 5 regalos · Pago único · lo recibes al instante en tu celular y en tu correo</p>
 
     <form class="form" id="pagarForm" data-clarity-mask="true" novalidate>
       <label>¿Cómo te llamas?<input name="nombre" autocomplete="name" required maxlength="60"></label>
@@ -199,6 +194,17 @@ footer a{color:#fff}
       <p class="err" role="alert"></p>
       <p class="seg">🔒 Pagas en la página segura de Flow (tarjeta, transferencia o MACH). Apenas pagas, te aparece el botón "Abrir mi libro" y también te llega al correo.</p>
     </form>
+
+    <p class="regs-t">Todo lo que recibes</p>
+    <ul class="regs">
+      <li class="libro"><span class="ic">📖</span><span>Libro "Los que nos quedamos"</span><span class="v"><s>$7.990</s><span>incluido</span></span></li>
+      <li><span class="ic">🎁</span><span>Mensajes listos para WhatsApp</span><span class="v"><s>$1.500</s><span>GRATIS</span></span></li>
+      <li><span class="ic">🎁</span><span>Plan de la reunión familiar</span><span class="v"><s>$1.000</s><span>GRATIS</span></span></li>
+      <li><span class="ic">🎁</span><span>Tarjetas para poner límites</span><span class="v"><s>$1.500</s><span>GRATIS</span></span></li>
+      <li><span class="ic">🎁</span><span>Lista de papeles importantes</span><span class="v"><s>$1.000</s><span>GRATIS</span></span></li>
+      <li><span class="ic">🎁</span><span>30 mensajes de ánimo</span><span class="v"><s>$2.000</s><span>GRATIS</span></span></li>
+    </ul>
+    <p class="ahorro">Ahorras $9.000 (60% menos)</p>
   </section>
 
   <section class="sec">
