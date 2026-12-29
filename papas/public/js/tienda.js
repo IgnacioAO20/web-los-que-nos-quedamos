@@ -7,9 +7,9 @@
       const b = e.target.closest('button'); if (!b) return;
       b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
       const n = juego.querySelectorAll('[aria-pressed=true]').length;
-      res.textContent = n === 0 ? 'Estas son 12 de las 100.'
-        : n === 12 ? '¡Las 12! Te quedan 88 por descubrir en el libro.'
-        : `Has hecho ${n} de estas 12. En el libro hay 100.`;
+      res.textContent = n === 0 ? 'Estas son 8 de las 100.'
+        : n === 8 ? '¡Las 8! Te quedan 92 por descubrir en el libro.'
+        : `Has hecho ${n} de estas 8. En el libro hay 100.`;
     });
   }
 
@@ -54,7 +54,7 @@
       }
     });
     // Si vuelve atrás desde Flow, el botón debe quedar listo otra vez.
-    addEventListener('pageshow', (e) => { if (e.persisted) { btn.disabled = false; btn.textContent = 'Pagar $7.990'; } });
+    addEventListener('pageshow', (e) => { if (e.persisted) { btn.disabled = false; btn.textContent = 'Quiero mi recetario'; } });
   }
 
   if (document.body.dataset.pagina === 'gracias') {
