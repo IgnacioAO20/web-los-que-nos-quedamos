@@ -2,6 +2,7 @@
 // Solo funciona con el código del pago (token de Flow) si Flow confirma que está pagado,
 // y durante 30 días desde la compra.
 import { estadoPago, ESTADO } from './lib/flow.mjs';
+import { productoDeOrden } from './lib/config.mjs';
 import { libroYRegalos } from './lib/archivos.mjs';
 
 const DIAS = 30;
@@ -19,6 +20,17 @@ function fechaDe(estado) {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
+function porPartes(bytes, tam = 256 * 1024) {
+  let i = 0;
+  return new ReadableStream({
+    pull(c) {
+      if (i >= bytes.length) return c.close();
+      c.enqueue(bytes.subarray(i, i + tam));
+      i += tam;
+    },
+  });
+}
+
 export default async (req) => {
   const u = new URL(req.url);
   const token = (u.searchParams.get('t') || '').slice(0, 200);
@@ -34,17 +46,19 @@ export default async (req) => {
   const fecha = fechaDe(estado);
   if (fecha && Date.now() - fecha.getTime() > DIAS * 86400000) return pagina('Este enlace ya venció', 'Los enlaces de descarga duran 30 días. Tu libro también te llegó al correo.', 410);
 
+  const producto = productoDeOrden(estado.commerceOrder);
   try {
-    const { pdf, regalos } = await libroYRegalos();
+    const { pdf, regalos } = await libroYRegalos(producto);
     if (que === 'regalos') {
       if (!regalos) throw new Error('sin enlace de regalos');
       return new Response(null, { status: 303, headers: { location: regalos, 'cache-control': 'no-store' } });
     }
-    return new Response(pdf, {
+    // Por partes: Netlify corta las respuestas de más de 6 MB si van de una sola vez.
+    return new Response(porPartes(pdf), {
       status: 200,
       headers: {
         'content-type': 'application/pdf',
-        'content-disposition': 'inline; filename="Los que nos quedamos.pdf"',
+        'content-disposition': `inline; filename="${producto.nombre}.pdf"`,
         'cache-control': 'private, no-store',
       },
     });

@@ -1,4 +1,6 @@
 [build]
+  # No publicar esta web cuando solo cambió la de papas (cada publicación gasta créditos)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)papas'"
   publish = "public"
   functions = "netlify/functions"
   command = "echo 'sin build: sitio estatico + funciones'"

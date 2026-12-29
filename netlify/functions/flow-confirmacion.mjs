@@ -1,6 +1,6 @@
 // Flow llama aquí (de servidor a servidor) cuando un pago cambia de estado.
 // Solo se entrega el libro si Flow confirma que está PAGADO y que el monto es el correcto.
-import { PRODUCTO, urlSitio } from './lib/config.mjs';
+import { productoDeOrden, urlSitio } from './lib/config.mjs';
 import { estadoPago, leerToken, leerOpcional, ESTADO } from './lib/flow.mjs';
 import { avisarGoogle } from './lib/entrega.mjs';
 import { enviarEventoMeta } from './lib/meta.mjs';
@@ -20,7 +20,8 @@ export default async (req) => {
 
   if (Number(estado.status) !== ESTADO.PAGADO) return texto('ok'); // pendiente, rechazado o anulado
 
-  if (Number(estado.amount) !== PRODUCTO.precio || (estado.currency && estado.currency !== PRODUCTO.moneda)) {
+  const producto = productoDeOrden(estado.commerceOrder);
+  if (Number(estado.amount) !== producto.precio || (estado.currency && estado.currency !== producto.moneda)) {
     console.error('Monto inesperado', estado.commerceOrder, estado.amount, estado.currency);
     await avisarGoogle('alerta', { orden: estado.commerceOrder, mensaje: `Pago con monto distinto: ${estado.amount} ${estado.currency}` }).catch(() => {});
     return texto('ok');
@@ -31,7 +32,7 @@ export default async (req) => {
   const email = String(estado.payer || '').toLowerCase();
   let r;
   try {
-    r = await avisarGoogle('compra', {
+    r = await avisarGoogle('compra' + producto.accion, {
       orden: estado.commerceOrder,
       flowOrder: estado.flowOrder,
       nombre: extra.n || '',
@@ -44,10 +45,10 @@ export default async (req) => {
     return texto('error entregando', 500); // Flow volverá a intentar; Google evita correos repetidos
   }
 
-  if (r.nueva) {
+  if (r.nueva && producto.meta) {
     await enviarEventoMeta({
       nombre: 'Purchase', id: estado.commerceOrder, email, nombrePersona: extra.n,
-      valor: Number(estado.amount), moneda: PRODUCTO.moneda,
+      valor: Number(estado.amount), moneda: producto.moneda,
       ip: extra.ip, ua: extra.ua, fbp: extra.fbp, fbc: extra.fbc,
       url: `${urlSitio(req)}/`,
     });
