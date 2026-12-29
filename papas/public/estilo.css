@@ -36,12 +36,12 @@ section{padding:52px 0}
 .gr :focus-visible{outline-color:#fff}
 .res{margin-top:24px;font-size:24px;line-height:1.2;font-weight:700;text-wrap:balance}
 
-.compra{scroll-margin-top:64px;padding:0;background:linear-gradient(var(--am) 60px,#fff 60px)}
+.compra{scroll-margin-top:0;padding:0;background:linear-gradient(var(--am) 60px,#fff 60px)}
 .caja{background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(75,31,94,.2);width:calc(100% - 28px);padding:22px 18px 10px;margin-top:-44px;margin-bottom:52px;position:relative}
 .regs{list-style:none;margin:0;padding:0}
 .regs li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #d9c9e0;font-weight:650;font-size:18px;line-height:1.2}
 .regs i{font-style:normal;font-size:24px}.regs em{font-style:normal;text-align:right;line-height:1.15}.regs s{display:block;font-weight:500;font-size:16px;color:#6b5476}.regs em b{color:#1d7a3e;font-size:17px;font-weight:800}
-.precio{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 4px}.precio s{font-size:22px;font-weight:650;color:#6b5476}.precio b{font-weight:800;font-size:56px;line-height:1;letter-spacing:-.05em;color:var(--mo2)}.precio span{background:var(--am);font-weight:800;font-size:18px;border-radius:9px;padding:4px 9px}
+.precio{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 18px}.precio s{font-size:22px;font-weight:650;color:#6b5476}.precio b{font-weight:800;font-size:56px;line-height:1;letter-spacing:-.05em;color:var(--mo2)}.precio span{background:var(--am);font-weight:800;font-size:18px;border-radius:9px;padding:4px 9px}
 .vt{text-align:center;font-size:16.5px;line-height:1.35;margin-bottom:20px}.vt b{color:#1d7a3e;font-size:19px;font-weight:800}
 form{margin-bottom:22px}
 label{display:block;font-weight:750;font-size:20px;line-height:1.2}
