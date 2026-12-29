@@ -47,8 +47,8 @@ form{margin-bottom:22px}
 label{display:block;font-weight:750;font-size:20px;line-height:1.2}
 input{display:block;width:100%;margin:12px 0 14px;min-height:60px;padding:10px 14px;border:2px solid var(--mo);border-radius:12px;background:#fff;color:var(--tinta);font:inherit;font-size:20px}
 input::placeholder{color:#7d6b87}
-form .btn{max-width:none}.err{color:#a3201c;font-weight:700;margin-top:10px}.err:empty{display:none}.seg{font-size:16.5px;margin-top:14px;text-align:center}
-.sug{margin:-4px 0 12px;font-size:17px}.sug button{font:inherit;font-weight:750;color:var(--mo2);background:none;border:0;text-decoration:underline;padding:6px 0;cursor:pointer}
+form .btn{max-width:none}.err{color:#a3201c;font-weight:700;margin:-4px 0 12px}.err:empty{display:none}.seg{font-size:16.5px;margin-top:14px;text-align:center}
+.sug{margin:-4px 0 12px;font-size:17px}.sug button{font:inherit;font-weight:750;color:var(--mo2);background:none;border:0;text-decoration:underline;padding:6px 0;cursor:pointer}.sug.fin{display:flex;flex-wrap:wrap;gap:8px}.sug.fin[hidden]{display:none}.sug.fin button{min-height:48px;padding:8px 14px;border:2px solid var(--mo);border-radius:12px;background:#fff;text-decoration:none}
 
 .muestra{text-align:center}.muestra p{margin:14px auto 0;max-width:30em}
 .muestra figure{position:relative;margin:24px auto 0;max-width:432px;height:560px;overflow:hidden;border-radius:16px 16px 0 0}.muestra figure::after{content:"";position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(#fff0,#fff 88%)}

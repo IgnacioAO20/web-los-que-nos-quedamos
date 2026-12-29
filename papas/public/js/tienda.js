@@ -30,6 +30,18 @@
     });
   }
 
+  // El teclado del celular suele agregar espacios, comas o un punto al final.
+  const limpiar = (v) => v.replace(/\s+/g, '').replace(/,/g, '.').replace(/\.+$/, '').toLowerCase();
+  const problema = (email) => {
+    if (!email) return 'Escribe tu correo aquí para enviarte el libro.';
+    const [u, d, ...mas] = email.split('@');
+    if (mas.length) return 'Tu correo tiene más de una @. Deja solo una.';
+    if (d === undefined || !d) return 'A tu correo le falta el final. Toca el tuyo o escríbelo:';
+    if (!u) return 'Falta la primera parte de tu correo, antes de la @.';
+    if (!/^[^.]+(\.[^.]+)*\.[^.]{2,}$/.test(d)) return 'Falta el final de tu correo, por ejemplo .com o .cl';
+    return '';
+  };
+
   const DOMINIOS = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cl': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmail.co': 'hotmail.com', 'hotmil.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'yaho.com': 'yahoo.com' };
   const sugerir = (email) => {
     const [u, d] = email.trim().toLowerCase().split('@');
@@ -41,27 +53,47 @@
   const form = document.getElementById('pagarForm');
   if (form) {
     const btn = form.querySelector('[type=submit]'), err = form.querySelector('.err'), sug = form.querySelector('.sug');
-    let vio = false;
+    let vio = false, avisado = '';
     const interes = () => { if (!vio) { vio = true; evento('ViewContent'); } };
     form.addEventListener('focusin', interes);
     document.querySelectorAll('[data-buy]').forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault(); interes();
       document.getElementById('comprar').scrollIntoView();
     }));
-    const revisar = () => {
-      const s = sugerir(form.email.value);
-      sug.hidden = !s; sug.textContent = '';
-      if (!s) return;
+    const opcion = (texto, valor) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.textContent = `¿Quisiste decir ${s}?`;
-      b.addEventListener('click', () => { form.email.value = s; sug.hidden = true; });
-      sug.append(b);
+      b.type = 'button'; b.textContent = texto;
+      b.addEventListener('click', () => { form.email.value = valor; err.textContent = ''; sug.hidden = true; });
+      return b;
     };
-    form.email.addEventListener('blur', revisar);
+    const revisar = () => {
+      const email = limpiar(form.email.value), s = sugerir(email);
+      form.email.value = email;
+      sug.textContent = ''; sug.className = 'sug'; sug.hidden = true;
+      if (s) { sug.append(opcion(`¿Quisiste decir ${s}?`, s)); sug.hidden = false; }
+      else if (email && !/@.*[^@.]/.test(email)) {
+        // Falta la parte final: se completa con un toque.
+        const usuario = email.replace(/@.*$/, '');
+        sug.classList.add('fin');
+        sug.append(...['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com'].map((d) => opcion('@' + d, `${usuario}@${d}`)));
+        sug.hidden = false;
+      }
+    };
+    // Con pausa: si la ayuda aparece justo al tocar el botón, lo mueve y el toque se pierde.
+    let espera;
+    form.email.addEventListener('blur', () => { espera = setTimeout(revisar, 400); });
     form.addEventListener('submit', async (e) => {
       e.preventDefault(); err.textContent = '';
-      const email = form.email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Revisa tu correo: parece que está mal escrito.'; form.email.focus(); return; }
+      clearTimeout(espera); revisar();
+      const email = form.email.value, falla = problema(email);
+      // Un dominio mal escrito se pregunta una sola vez; si insiste, se respeta.
+      if (!falla && !sug.hidden && avisado !== email) { avisado = email; err.textContent = 'Mira bien tu correo antes de seguir:'; return; }
+      if (falla) {
+        err.textContent = falla;
+        if (window.clarity) clarity('event', 'CorreoConError'); // solo que hubo un error, nunca el correo
+        if (!sug.classList.contains('fin') || sug.hidden) form.email.focus();
+        return;
+      }
       const antes = btn.textContent; btn.disabled = true; btn.textContent = 'Abriendo el pago…';
       evento('InitiateCheckout');
       try {
