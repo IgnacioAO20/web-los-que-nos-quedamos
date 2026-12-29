@@ -54,12 +54,14 @@ details p{padding:0 0 18px;max-width:42em}
 .faq h2{margin-bottom:20px}.faq details{border-color:#d9c9e0}
 footer{background:var(--am);padding:30px 0 90px;font-size:17px}footer .w{display:grid;gap:14px}footer a{color:var(--mo);overflow-wrap:anywhere}
 
+.pc{display:none}
 @media(min-width:760px){
 .hero .w{display:grid;grid-template-columns:1.25fr .75fr;gap:0 50px;align-items:center;padding-block:20px}
 .libro{margin:0 auto;grid-column:2;grid-row:1/3;width:min(100%,320px)}.txt{align-self:end}.acc{align-self:start}
 .gr{grid-template-columns:repeat(4,minmax(0,1fr))}
 .compra .w{display:grid;grid-template-columns:1fr 1fr;gap:0 50px}.compra form{grid-column:2;grid-row:1/4;align-self:center;padding:30px}
-.muestra .w{display:grid;grid-template-columns:1fr 432px;gap:50px}.muestra figure{margin:0}
+.muestra .w{display:grid;grid-template-columns:1fr 432px;gap:50px}.muestra figure{margin:0}.hero{padding:56px 0 64px}section{padding:76px 0}.simple{padding:56px 0}
 footer .w{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .simple .w{display:block}.simple{padding:44px 0}.texto .w{display:grid;gap:20px;max-width:640px}.texto a:not(.btn){color:var(--mo2);overflow-wrap:anywhere}.texto h2{font-size:26px;margin-top:10px}
+@media(min-width:980px){.w{max-width:1160px}.hero .w{gap:0 70px}.muestra .w{grid-template-columns:1fr 372px 372px;gap:36px;align-items:start}.muestra .pc{display:block}.muestra .w>div{position:sticky;top:60px}.lista .w,.faq .w{display:grid;grid-template-columns:1fr 1fr;gap:0 50px;align-items:start}.lista h2,.lista h2+p,.faq h2{grid-column:1/-1}.lista .btn{grid-column:1/-1}}
