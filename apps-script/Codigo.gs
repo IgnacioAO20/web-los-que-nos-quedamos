@@ -14,7 +14,7 @@ const CONFIG = {
   ID_PDF_GUIA: 'PEGA_AQUI_EL_ID_DEL_PDF_GRATIS',     // de Google Drive
   ENLACE_REGALOS: 'PEGA_AQUI_EL_ENLACE_DE_LA_CARPETA_DE_REGALOS',
   NOMBRE_REMITENTE: 'Los que nos quedamos',
-  ID_PDF_PAPAS: 'PEGA_AQUI_EL_ID_DEL_PDF_DE_PAPAS',  // libro "100 formas de hacer papas"
+  ID_CARPETA_PAPAS: 'PEGA_AQUI_EL_ID_DE_LA_CARPETA_DE_PAPAS', // carpeta de Drive con el libro de papas y sus 3 regalos
 };
 
 const HOJAS = {
@@ -35,7 +35,7 @@ function doPost(e) {
 
   // Descarga desde la página de gracias (no escribe en la planilla, no necesita candado)
   if (datos.accion === 'descarga') {
-    const pdf = DriveApp.getFileById(papas ? CONFIG.ID_PDF_PAPAS : CONFIG.ID_PDF_LIBRO).getBlob().getBytes();
+    const pdf = (papas ? archivosPapas()[0] : DriveApp.getFileById(CONFIG.ID_PDF_LIBRO).getBlob()).getBytes();
     return responder({ ok: true, b64: Utilities.base64Encode(pdf), regalos: papas ? '' : CONFIG.ENLACE_REGALOS });
   }
 
@@ -165,21 +165,33 @@ function textoPlanoGuia(d) {
 }
 
 // ---------- Libro de papas ----------
+// Devuelve los PDF de la carpeta, con el libro primero. Avisa si falta algo, para no enviar un correo incompleto.
+function archivosPapas() {
+  const archivos = DriveApp.getFolderById(CONFIG.ID_CARPETA_PAPAS).getFilesByType('application/pdf');
+  const lista = [];
+  while (archivos.hasNext()) lista.push(archivos.next().getBlob());
+  lista.sort(function (a, b) { return a.getName() < b.getName() ? -1 : 1; });
+  if (lista.length !== 4 || lista[0].getName().indexOf('100 formas') !== 0) {
+    throw new Error('La carpeta de papas debe tener solo 4 PDF: el libro y los 3 regalos. Ahora tiene ' + lista.length);
+  }
+  return lista;
+}
+
 function enviarPapas(para, d, prueba) {
   const n = primerNombre(d.nombre);
   const correo = 'losquenosquedamoscontacto@gmail.com';
   GmailApp.sendEmail(para, (prueba ? '[PRUEBA] ' : '') + 'Tu libro "100 formas de hacer papas" ya está aquí',
-    'Hola' + (n ? ' ' + n : '') + ',\n\nGracias por tu compra. Tu libro va adjunto en este correo (archivo PDF).\n\nSi tienes algún problema, responde este correo.\n\nN° de compra: ' + d.orden, {
+    'Hola' + (n ? ' ' + n : '') + ',\n\nGracias por tu compra. Tu libro y tus 3 regalos van adjuntos en este correo (archivos PDF).\n\nSi tienes algún problema, responde este correo.\n\nN° de compra: ' + d.orden, {
     name: '100 formas de hacer papas',
     htmlBody: '<div style="background:#ffc93c;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#23152b"><div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:14px;padding:28px 24px;font-size:18px;line-height:1.5">' +
       '<h1 style="font-size:30px;line-height:1.1;margin:0 0 14px;color:#4b1f5e">Hola' + (n ? ', ' + esc(n) : '') + '. Tu libro ya está aquí</h1>' +
       '<p>Gracias por comprar <b>100 formas de hacer papas</b>.</p>' +
-      '<p>El libro va <b>adjunto en este correo</b>. Es el archivo PDF que aparece abajo: tócalo para abrirlo en tu celular.</p>' +
+      '<p>Tu libro y tus <b>3 regalos</b> van <b>adjuntos en este correo</b>. Son los 4 archivos PDF que aparecen abajo: tócalos para abrirlos en tu celular.</p>' +
       '<p>Si no sabes por dónde partir, busca la página «¿Qué hago hoy?». Ahí las recetas están ordenadas para elegir rápido.</p>' +
       '<p>Guarda este correo para volver a abrir el libro cuando quieras.</p>' +
       '<p>¿Tienes algún problema? Responde este correo o escribe a ' + correo + '.</p>' +
       '<p style="font-size:15px;color:#6b5476">N° de compra: ' + esc(d.orden) + '</p></div></div>',
-    attachments: [DriveApp.getFileById(CONFIG.ID_PDF_PAPAS).getBlob().setName('100 formas de hacer papas.pdf')],
+    attachments: archivosPapas(),
   });
 }
 

@@ -18,7 +18,7 @@ export const PRODUCTOS = {
   papas: {
     id: 'papas',
     nombre: '100 formas de hacer papas',
-    asunto: 'Libro digital "100 formas de hacer papas"',
+    asunto: 'Libro digital "100 formas de hacer papas" + 3 regalos',
     precio: 7990,
     moneda: 'CLP',
     prefijoOrden: 'PAPAS',
