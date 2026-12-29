@@ -41,7 +41,7 @@ section{padding:52px 0}
 .regs{list-style:none;margin:0;padding:0}
 .regs li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #d9c9e0;font-weight:650;font-size:18px;line-height:1.2}
 .regs i{font-style:normal;font-size:24px}.regs em{font-style:normal;text-align:right;line-height:1.15}.regs s{display:block;font-weight:500;font-size:16px;color:#6b5476}.regs em b{color:#1d7a3e;font-size:17px;font-weight:800}
-.precio{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 18px}.precio s{font-size:22px;font-weight:650;color:#6b5476}.precio b{font-weight:800;font-size:56px;line-height:1;letter-spacing:-.05em;color:var(--mo2)}.precio span{background:var(--am);font-weight:800;font-size:18px;border-radius:9px;padding:4px 9px}
+.precio{display:flex;align-items:center;justify-content:center;gap:12px;margin:36px 0 34px}.precio s{font-size:22px;font-weight:650;color:#6b5476}.precio b{font-weight:800;font-size:56px;line-height:1;letter-spacing:-.05em;color:var(--mo2)}.precio span{background:var(--am);font-weight:800;font-size:18px;border-radius:9px;padding:4px 9px}
 .vt{text-align:center;font-size:16.5px;line-height:1.35;margin-bottom:20px}.vt b{color:#1d7a3e;font-size:19px;font-weight:800}
 form{margin-bottom:22px}
 label{display:block;font-weight:750;font-size:20px;line-height:1.2}
