@@ -16,38 +16,25 @@
 </head>
 <body>
 <main>
+<div class="top">Pago seguro con Flow · Lo recibes al instante</div>
 <section class="hero">
   <div class="w">
-    <div class="txt">
-      <h1>¿Cuántas formas de hacer papas conoces?</h1>
-      <p class="sub">Fritas, puré, mayo, al horno… ¿y después? Este libro trae <b>100 recetas distintas</b>, de Chile y de más de 30 países.</p>
+    <p class="sello">Libro digital · 118 páginas</p>
+    <h1>¿Cuántas formas de hacer papas conoces?</h1>
+    <p class="sub">Aquí hay <b>100 recetas distintas</b>, de Chile y de más de 30 países.</p>
+    <div class="mock">
+      <img src="img/dentro-papa-espiral.jpg" width="420" height="798" alt="Página del libro con la receta de papa espiral">
+      <img class="c" src="img/portada.jpg" width="600" height="1200" alt="Portada del libro 100 formas de hacer papas">
+      <img src="img/dentro-milcaos.jpg" width="420" height="798" alt="Página del libro con la receta de milcaos">
     </div>
-    <div class="acc">
-      <a class="btn" data-buy href="#comprar">Quiero las 100 recetas</a>
-      <p class="dat"><b>$7.990</b> · Pago único<br>Libro digital para leer en tu celular</p>
-    </div>
-    <img class="libro" src="img/portada.jpg" width="600" height="1200" alt="Portada del libro 100 formas de hacer papas">
-  </div>
-</section>
-
-<section class="juego">
-  <div class="w">
-    <h2>Toca las que ya has hecho</h2>
-    <div class="gr" id="juego"><button type="button" aria-pressed="false"><img src="img/papas-fritas-clasicas.jpg" alt="" width="360" height="360" loading="lazy"><b>Papas fritas clásicas</b><span>Bélgica</span></button><button type="button" aria-pressed="false"><img src="img/papas-mayo.jpg" alt="" width="360" height="360" loading="lazy"><b>Papas mayo</b><span>Chile</span></button><button type="button" aria-pressed="false"><img src="img/milcaos.jpg" alt="" width="360" height="360" loading="lazy"><b>Milcaos</b><span>Chiloé</span></button><button type="button" aria-pressed="false"><img src="img/papa-espiral.jpg" alt="" width="360" height="360" loading="lazy"><b>Papa espiral</b><span>Corea</span></button><button type="button" aria-pressed="false"><img src="img/papas-hasselback.jpg" alt="" width="360" height="360" loading="lazy"><b>Papas Hasselback</b><span>Suecia</span></button><button type="button" aria-pressed="false"><img src="img/aligot.jpg" alt="" width="360" height="360" loading="lazy"><b>Aligot</b><span>Francia</span></button><button type="button" aria-pressed="false"><img src="img/kumpir.jpg" alt="" width="360" height="360" loading="lazy"><b>Kumpir</b><span>Turquía</span></button><button type="button" aria-pressed="false"><img src="img/papas-de-olot.jpg" alt="" width="360" height="360" loading="lazy"><b>Papas de Olot</b><span>Cataluña</span></button><button type="button" aria-pressed="false"><img src="img/imo-mochi.jpg" alt="" width="360" height="360" loading="lazy"><b>Imo mochi</b><span>Japón</span></button><button type="button" aria-pressed="false"><img src="img/causa-limena.jpg" alt="" width="360" height="360" loading="lazy"><b>Causa limeña</b><span>Perú</span></button><button type="button" aria-pressed="false"><img src="img/nidos-de-papa-con-huevo.jpg" alt="" width="360" height="360" loading="lazy"><b>Nidos de papa con huevo</b><span>Al horno</span></button><button type="button" aria-pressed="false"><img src="img/torta-de-chocolate-con-papa.jpg" alt="" width="360" height="360" loading="lazy"><b>Torta de chocolate con papa</b><span>Irlanda</span></button></div>
-    <p class="res" id="res" role="status" aria-live="polite">Estas son 12 de las 100.</p>
+    <a class="btn" data-buy href="#comprar">Quiero el libro · $7.990</a>
+    <p class="dat">Pago único · Para leer en tu celular</p>
   </div>
 </section>
 
 <section class="compra" id="comprar">
-  <div class="w">
-    <h2>Llévate las 100</h2>
+  <div class="w caja">
     <p class="precio"><b>$7.990</b><span>Precio de lanzamiento</span></p>
-    <ul class="trae">
-      <li><b>100 recetas,</b> una por página, con foto, ingredientes y pasos.</li>
-      <li><b>Listas para decidir rápido:</b> en 40 minutos o menos, sin carne, para la once o para mucha gente.</li>
-      <li><b>Letra grande</b> y páginas hechas para el celular.</li>
-      <li><b>Palabras simples</b> y medidas en tazas, cucharadas y papas medianas.</li>
-    </ul>
     <form id="pagarForm" novalidate>
       <label for="email">¿A qué correo te enviamos el libro?</label>
       <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" placeholder="tucorreo@gmail.com">
@@ -56,6 +43,21 @@
       <p class="err" role="alert"></p>
       <p class="seg">Pagas en la página segura de Flow, con tarjeta o transferencia. Apenas pagas, puedes abrir el libro, y también te llega al correo.</p>
     </form>
+    <ul class="trae">
+      <li><b>100 recetas,</b> una por página, con foto, ingredientes y pasos.</li>
+      <li><b>Listas para decidir rápido:</b> en 40 minutos o menos, sin carne, para la once o para mucha gente.</li>
+      <li><b>Letra grande</b> y páginas hechas para el celular.</li>
+      <li><b>Palabras simples</b> y medidas en tazas, cucharadas y papas medianas.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="juego">
+  <div class="w">
+    <h2>Toca las que ya has hecho</h2>
+    <div class="gr" id="juego"><button type="button" aria-pressed="false"><img src="img/papas-fritas-clasicas.jpg" alt="" width="360" height="360" loading="lazy"><b>Papas fritas clásicas</b><span>Bélgica</span></button><button type="button" aria-pressed="false"><img src="img/papas-mayo.jpg" alt="" width="360" height="360" loading="lazy"><b>Papas mayo</b><span>Chile</span></button><button type="button" aria-pressed="false"><img src="img/milcaos.jpg" alt="" width="360" height="360" loading="lazy"><b>Milcaos</b><span>Chiloé</span></button><button type="button" aria-pressed="false"><img src="img/papa-espiral.jpg" alt="" width="360" height="360" loading="lazy"><b>Papa espiral</b><span>Corea</span></button><button type="button" aria-pressed="false"><img src="img/papas-hasselback.jpg" alt="" width="360" height="360" loading="lazy"><b>Papas Hasselback</b><span>Suecia</span></button><button type="button" aria-pressed="false"><img src="img/aligot.jpg" alt="" width="360" height="360" loading="lazy"><b>Aligot</b><span>Francia</span></button><button type="button" aria-pressed="false"><img src="img/kumpir.jpg" alt="" width="360" height="360" loading="lazy"><b>Kumpir</b><span>Turquía</span></button><button type="button" aria-pressed="false"><img src="img/papas-de-olot.jpg" alt="" width="360" height="360" loading="lazy"><b>Papas de Olot</b><span>Cataluña</span></button><button type="button" aria-pressed="false"><img src="img/imo-mochi.jpg" alt="" width="360" height="360" loading="lazy"><b>Imo mochi</b><span>Japón</span></button><button type="button" aria-pressed="false"><img src="img/causa-limena.jpg" alt="" width="360" height="360" loading="lazy"><b>Causa limeña</b><span>Perú</span></button><button type="button" aria-pressed="false"><img src="img/nidos-de-papa-con-huevo.jpg" alt="" width="360" height="360" loading="lazy"><b>Nidos de papa con huevo</b><span>Al horno</span></button><button type="button" aria-pressed="false"><img src="img/torta-de-chocolate-con-papa.jpg" alt="" width="360" height="360" loading="lazy"><b>Torta de chocolate con papa</b><span>Irlanda</span></button></div>
+    <p class="res" id="res" role="status" aria-live="polite">Estas son 12 de las 100.</p>
+    <a class="btn" data-buy href="#comprar">Quiero las 100 recetas</a>
   </div>
 </section>
 
