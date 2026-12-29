@@ -1,5 +1,22 @@
-/* 100 formas de hacer papas · juego y compra */
+/* 100 formas de hacer papas · juego, compra y medición */
 {
+  // Mismo píxel y mismo Clarity del ebook 1; el libro se distingue por LIBRO y por la dirección de la web.
+  const PIXEL_ID = '2106959336941518', CLARITY_ID = 'zx678o5vcn';
+  const LIBRO = { value: 7990, currency: 'CLP', content_name: '100 formas de hacer papas', content_ids: ['libro-papas'], content_type: 'product' };
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID);
+  fbq('track', 'PageView');
+  // Clarity solo en la portada: la página de gracias lleva en su dirección el código para descargar el libro.
+  if (document.getElementById('pagarForm')) {
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',CLARITY_ID);
+  }
+  const evento = (nombre, id) => { if (window.clarity) clarity('event', nombre); fbq('track', nombre, LIBRO, id ? { eventID: id } : undefined); };
+  const cookie = (n) => decodeURIComponent((document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || '');
+  const fbc = () => {
+    const id = new URLSearchParams(location.search).get('fbclid');
+    return cookie('_fbc') || (id ? `fb.1.${Date.now()}.${id}` : '');
+  };
+
   const juego = document.getElementById('juego');
   if (juego) {
     const res = document.getElementById('res');
@@ -24,8 +41,11 @@
   const form = document.getElementById('pagarForm');
   if (form) {
     const btn = form.querySelector('[type=submit]'), err = form.querySelector('.err'), sug = form.querySelector('.sug');
+    let vio = false;
+    const interes = () => { if (!vio) { vio = true; evento('ViewContent'); } };
+    form.addEventListener('focusin', interes);
     document.querySelectorAll('[data-buy]').forEach((a) => a.addEventListener('click', (e) => {
-      e.preventDefault();
+      e.preventDefault(); interes();
       document.getElementById('comprar').scrollIntoView();
     }));
     const revisar = () => {
@@ -43,8 +63,9 @@
       const email = form.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Revisa tu correo: parece que está mal escrito.'; form.email.focus(); return; }
       const antes = btn.textContent; btn.disabled = true; btn.textContent = 'Abriendo el pago…';
+      evento('InitiateCheckout');
       try {
-        const r = await fetch('/api/crear-pago', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, producto: 'papas' }) });
+        const r = await fetch('/api/crear-pago', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, producto: 'papas', fbp: cookie('_fbp'), fbc: fbc() }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.error || 'No pudimos abrir el pago. Intenta de nuevo en un minuto.');
         location.href = j.url;
@@ -59,7 +80,12 @@
 
   if (document.body.dataset.pagina === 'gracias') {
     const q = new URLSearchParams(location.search), t = q.get('t');
-    if (q.get('o')) document.getElementById('nOrden').textContent = q.get('o');
+    const orden = q.get('o'), clave = 'papas-compra-' + orden;
+    if (orden) document.getElementById('nOrden').textContent = orden;
+    if (orden && t && !localStorage.getItem(clave)) {
+      evento('Purchase', orden); // mismo código que manda el servidor: Meta la cuenta una sola vez
+      try { localStorage.setItem(clave, '1'); } catch (_) {}
+    }
     if (t) {
       document.getElementById('btnLibro').href = '/api/descarga?q=libro&t=' + encodeURIComponent(t);
       document.getElementById('descarga').hidden = false;

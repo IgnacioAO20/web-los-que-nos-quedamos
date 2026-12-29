@@ -45,12 +45,13 @@ export default async (req) => {
     return texto('error entregando', 500); // Flow volverá a intentar; Google evita correos repetidos
   }
 
-  if (r.nueva && producto.meta) {
+  if (r.nueva) {
     await enviarEventoMeta({
       nombre: 'Purchase', id: estado.commerceOrder, email, nombrePersona: extra.n,
       valor: Number(estado.amount), moneda: producto.moneda,
+      contenido: producto.nombre, idContenido: producto.contenidoMeta,
       ip: extra.ip, ua: extra.ua, fbp: extra.fbp, fbc: extra.fbc,
-      url: `${urlSitio(req)}/`,
+      url: `${producto.sitio || urlSitio(req)}/`,
     });
   }
   return texto('ok');

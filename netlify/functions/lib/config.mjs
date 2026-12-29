@@ -13,7 +13,7 @@ export const PRODUCTOS = {
     prefijoOrden: 'LQNQ',
     sitio: '', // vacío = esta misma web
     accion: '', // qué se le agrega a la acción que recibe Google
-    meta: true,
+    contenidoMeta: 'libro-lqnq', // código del libro en el píxel (los dos usan el mismo)
   },
   papas: {
     id: 'papas',
@@ -24,7 +24,7 @@ export const PRODUCTOS = {
     prefijoOrden: 'PAPAS',
     sitio: 'https://100formasdehacerpapas.netlify.app',
     accion: '-papas', // un Apps Script antiguo la rechaza en vez de enviar el libro equivocado
-    meta: false,
+    contenidoMeta: 'libro-papas',
   },
 };
 export const PRODUCTO = PRODUCTOS.lqnq;

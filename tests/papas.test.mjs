@@ -20,7 +20,7 @@ beforeEach(() => {
     if (u.pathname.endsWith('/payment/create')) { vistas.push(['flow', Object.fromEntries(new URLSearchParams(op.body))]); return r({ url: 'https://flow/p', token: 'T' }); }
     if (u.pathname.endsWith('/payment/getStatus')) return r(estado);
     if (u.host === 'script.google.com') { const d = JSON.parse(op.body); vistas.push(['google', d]); return r({ ok: true, nueva: true, b64: libros[d.accion]?.toString('base64') }); }
-    vistas.push(['meta']); return r({});
+    vistas.push(['meta', JSON.parse(op.body).data[0]]); return r({});
   };
 });
 const post = (b, tipo = 'application/json') => new Request('https://ebook1.netlify.app/api/x', { method: 'POST', headers: { 'content-type': tipo }, body: b });
@@ -36,9 +36,12 @@ test('producto desconocido: no cobra', async () => {
   for (const producto of ['otro', 'toString']) assert.equal((await crear(post(JSON.stringify({ email: 'a@b.cl', producto })), {})).status, 400);
   assert.equal(vistas.length, 0);
 });
-test('papas pagado: pide el libro de papas y no avisa al píxel del ebook 1', async () => {
+test('papas pagado: pide el libro de papas y avisa a Meta con el libro correcto', async () => {
   assert.equal((await confirmar(aviso())).status, 200);
-  assert.deepEqual(vistas.map((v) => v[1]?.accion ?? v[0]), ['compra-papas']);
+  assert.deepEqual(vistas.map((v) => v[1]?.accion ?? v[0]), ['compra-papas', 'meta']);
+  const e = vistas[1][1];
+  assert.equal(e.event_name, 'Purchase'); assert.equal(e.event_id, 'PAPAS-1'); assert.equal(e.custom_data.value, 7990);
+  assert.deepEqual(e.custom_data.content_ids, ['libro-papas']); assert.match(e.event_source_url, /100formasdehacerpapas/);
 });
 test('orden de papas pagada con el precio del ebook 1: solo alerta', async () => {
   estado.amount = 5990; await confirmar(aviso());

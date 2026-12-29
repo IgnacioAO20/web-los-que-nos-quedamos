@@ -23,7 +23,8 @@ export default async (req, context) => {
   const sitio = urlSitio(req);
   const orden = nuevaOrden(producto);
   const ua = (req.headers.get('user-agent') || '').slice(0, 180);
-  const ip = ipDe(req, context);
+  // La web de papas llega a través de otra web: ahí la IP no es la de quien compra, así que no se manda.
+  const ip = producto.sitio ? '' : ipDe(req, context);
   const fbp = String(datos.fbp || '').slice(0, 80);
   const fbc = String(datos.fbc || '').slice(0, 200);
 

@@ -36,7 +36,7 @@ export async function enviarEventoMeta(evento) {
         fbp: evento.fbp || undefined,
         fbc: evento.fbc || undefined,
       }).filter(([, v]) => v !== undefined)),
-      custom_data: evento.valor ? { value: evento.valor, currency: evento.moneda || 'CLP', content_name: 'Los que nos quedamos', content_type: 'product', content_ids: ['libro-lqnq'] } : undefined,
+      custom_data: evento.valor ? { value: evento.valor, currency: evento.moneda || 'CLP', content_name: evento.contenido || 'Los que nos quedamos', content_type: 'product', content_ids: [evento.idContenido || 'libro-lqnq'] } : undefined,
     }],
   };
   const codigoPrueba = env('META_TEST_CODE');
